@@ -306,8 +306,8 @@ no alias exec ping6multi ping ipv6 ff02::1
 no alias exec sa show aliases
 no alias exec svlan show vlan brief
 no alias exec tlen terminal length
-alias exec conft configure terminal
-alias configure dw do write
+no alias exec conft configure terminal
+no alias configure dw do write
 
 alias exec boff event manager run BEACON-OFF
 alias exec bon event manager run BEACON-ON
@@ -405,25 +405,6 @@ As you can see, line 9996 is a mess. If you do that over and over your history w
 
 I use PowerShell on Windows
 
-**Default switch (192.168.10.253) and default username ($env:USERNAME)**
-
-```
-.\cisco-alias.ps1
-```
-
-**Positional IP only**
-
-```
-.\cisco-alias.ps1 192.168.10.254
-```
-
-**Named IP and username**
-
-```
-.\cisco-alias.ps1 -SwitchIp 192.168.10.254 -User admin
-```
----
-
 #### PowerShell Code
 
 Save this as `cisco-alias.ps1` in your tools folder:
@@ -476,12 +457,29 @@ function Get-IosNoAliases {
 
 Get-IosNoAliases @args
 ```
+---
 
-Then run
+Examples
+
+**Default switch (192.168.10.253) and default username ($env:USERNAME)**
 
 ```
-ssh mhubbard@192.168.10.253 "show aliases" | awk -f C:\tools\cisco-alias.awk
+.\cisco-alias.ps1
 ```
+
+**Positional IP only**
+
+```
+.\cisco-alias.ps1 192.168.10.254
+```
+
+**Named IP and username**
+
+```
+.\cisco-alias.ps1 -SwitchIp 192.168.10.254 -User admin
+```
+---
+
 
 ## Ping IPv6
 
