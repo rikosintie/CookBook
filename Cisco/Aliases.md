@@ -58,13 +58,21 @@ Exec mode aliases:
 
 ## Ordering Aliases
 
-Having the aliases sorted alphabetically makes them a lot easier to use. Cisco added aliases by the order entered, not alphabetically. Since you create aliases on the fly, they are not in alphabetical order. The only way to order the after the fact is to delete and re-enter them. You do that a couple ways:
+Having the aliases sorted alphabetically makes them a lot easier to use. Cisco displays aliases by the order entered, not alphabetically. Since you create aliases on the fly, they are not in alphabetical order. The only way to order the after the fact is to delete and re-enter them. You do that a couple ways:
 
-- do `show run | i alias`. then copy and paste into Excel, remove all delimiters when it opens the import dialog, tehn `sort` ascending.
+- do `show run | i alias`. then copy and paste into Excel, remove all delimiters when it opens the import dialog, then `sort` ascending, add `no`, etc.
 - Run the function below. It only works on Mac/Linux even if you installed `core-utils`.
 - Run the Windows specific code after the Mac/Linux version
 
+---
+
+**As always do a write memory and create a backup before running commands that delete things!!**
+
+---
+
 ### A Mac/Linux one shot
+
+Paste this into the terminal. Change the `username` and `ip address` to match your environment.
 
 ```
 ssh mhubbard@192.168.10.253 "show aliases" | awk '
@@ -108,7 +116,7 @@ ssh mhubbard@192.168.10.253 "show aliases" | awk '
 
 ### The ouptut
 
-THe output is truncated for brevity!
+The output is truncated for brevity!
 
 ```
 no alias exec boff event manager run BEACON-OFF
@@ -155,11 +163,11 @@ alias exec svlan show vlan brief
 alias exec tlen terminal length
 ```
 
+Copy the output, paste into config mode and do a writer mem.
+
 ## Create a function in zsh
 
 I use zsh on Mac/Linux and have all of my custom functions in `/home/mhubbard/.oh-my-zsh/custom/my-aliases.zsh`. If you want to do that, just paste this into the file. Or into `~/.zshrc` if you don't have a custom aliases file.
-
-Then run `source ~/.zshrc` to reload
 
 ```
 cisco-alias() {
@@ -205,6 +213,16 @@ cisco-alias() {
   '
 }
 ```
+Then run `source ~/.zshrc` to reload
+
+That is much better, pasting that code and running it from the cli leaves all of it in your history. You end up with:
+
+```
+9996  ssh mhubbard@192.168.10.253 "show aliases" | awk '\n  /^Exec mode aliases:/ { header = $0; next }\n  $1 ~ /^(h|lo|no|p|r|s|u|un|w)$/ { next }\n  NF >= 2 {\n    lines[++n] = $0\n  }\n  END {\n    if (header != "") print header\n    for (i = 1; i <= n; i++) {\n      for (j = i + 1; j <= n; j++) {\n        split(lines[i], a, /[[:space:]]+/)\n        split(lines[j], b, /[[:space:]]+/)\n        if (a[1] > b[1]) {\n          tmp = lines[i]\n          lines[i] = lines[j]\n          lines[j] = tmp\n        }\n      }\n    }\n    prev = ""\n    for (i = 1; i <= n; i++) {\n      split(lines[i], f, /[[:space:]]+/)\n      ch = substr(f[1], 1, 1)\n      if (prev != "" && ch != prev) print "------Next Group------"\n      prev = ch\n      print lines[i]\n    }\n  }\n'
+ 10000  cisco-alias
+```
+
+As you can see, line 9996 is a mess. If you do that over and over your history will huge.
 
 ### Examples
 
