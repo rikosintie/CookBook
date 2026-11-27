@@ -481,7 +481,37 @@ Examples
 ---
 
 
-## Ping IPv6
+## IPv6
+
+Even if you don't use IPv6 on your network Windows, Mac, Linux create link local IPv6 addresses. Here are some aliases to help you find what is on the network.
+
+| Address | Group / Purpose | What Discovery It Helps With |
+| --- | --- | --- |
+| `ff02::1` | All ipv6 nodes | Closest equivalent to an IPv4 broadcast ping; reveals active ipv6-enabled hosts and interfaces on the link. |
+| `ff02::2` | All ipv6 routers | Identifies routers and L3 switches with ipv6 unicast routing enabled on the local segment. |
+| `ff02::5` / `ff02::6` | OSPFv3 routers (All SPF / All DR) | Confirms OSPFv3 neighbor reachability and designated router presence on the segment. |
+| `ff02::9` | RIPng routers | Checks for RIPng routing peers on the segment. |
+| `ff02::a` | EIGRPv6 routers | Finds active EIGRP ipv6 peers on the link. |
+| `ff02::d` | PIM routers | Detects multicast routing neighbors running PIM. |
+| `ff02::12` | VRRP | Identifies active VRRP ipv6 gateway redundancy routers on the segment. |
+| `ff02::16` | All MLDv2-capable routers | Confirms which routers or snooping queriers are listening for MLDv2 multicast group reports. |
+| `ff02::fb` | mDNS | Discovers local Bonjour/Avahi responders on the segment. |
+| `ff02::1:2` | DHCPv6 relays and servers | Tests whether DHCPv6 servers or relay agents are listening on the link. |
+| `ff02::1:3` | LLMNR | Identifies Windows and local hosts responding to Link-Local Multicast Name Resolution. |
+
+### Practical IOS XE Caveats
+
+* Specify the outgoing interface: On IOS XE, link-local multicast pings require an interface or zone argument (for example, `ping ipv6 ff02::1 GigabitEthernet1/0/1`) so the router knows which link to send the packet out of.
+* ICMPv6 echo replies are optional: Many hosts, printers, cameras, or firewalls drop or rate-limit ICMPv6 echo requests to multicast addresses, so `ff02::1` often gives you a partial picture rather than an exact inventory.
+* Check the Neighbor Discovery cache afterward: Even when a device does not answer an echo request, multicast traffic and neighbor solicitations populate the table; run `show ipv6 neighbors` on the IOS XE device to inspect the link-local addresses and MACs learned on that interface.
+* Watch MLD snooping on switches: If MLD snooping is active on the Vlan, multicast groups with no active listeners or queriers can be pruned, which can hide non-flooded groups on switch ports.
+
+For active discovery on a subnet or Vlan, stick to addresses and protocols that actually respond or leave clear footprints:
+
+- ff02::1 (All ipv6 nodes): Best general multicast ping for hosts whose stacks are willing to reply to link-local echo requests.
+- ff02::2 (All ipv6 routers): Best for spotting routers and L3 switches routing ipv6 on the link.
+- Routing/protocol groups (ff02::5 / ff02::6, ff02::9, ff02::a, ff02::d): Useful when looking for specific routing or multicast peers rather than general hosts.
+- Neighbor Discovery & DHCP tables (show ipv6 neighbors / show ipv6 dhcp binding): Much more reliable for discovery than pinging ff02::1:2, since active clients and DHCPv6 exchanges show up in neighbor/lease state even when ICMPv6 multicast ping is ignored.
 
 ```
 LAB_3850#ping6multi
