@@ -20,7 +20,7 @@ banner exec ^
  System serial #: FOC2134U1778
 
 ------------------------
-Type - sa - to see a list of configured aliases
+Type - sa - to see a list of configured exec mode aliases
 
   bon / boff  - LED beacon on / off
   cdhcpd      - clear DHCP snooping database statistics
@@ -53,7 +53,7 @@ Exec mode aliases:
   .
   .
   .
-    tlen                  terminal length
+  tlen                  terminal length
 ```
 
 ## Creating IOS_XE aliases
@@ -67,12 +67,14 @@ Common alias Mode Keywords
 - interface — Active in interface configuration mode ((config-if)#) (for shortcuts to interface subcommands like switchport or ip address).
 -Other configuration submodes — Depending on your IOS-XE image and feature set, you can also bind aliases to specific submodes such as line, router, route-map, policy-map, class-map, ip-access-list, and others.
 
+All aliases use the format `alias <mode> <name> <command>`.
+
 ### exec mode aliases
 
-All aliases use the format `alias <mode> <name> <command>`. For example:
+For example:
 
 ```
-alias show sri show running-config interface
+alias exec sri show running-config interface
 ```
 
 To use it 
@@ -399,11 +401,56 @@ As you can see, line 9996 is a mess. If you do that over and over your history w
 - cisco-alias ! Pulls from 192.168.10.253
 - cisco-alias 10.100.130.200 ! pulls from 10.100.130.200
 
+## Windows
 
+If using PowerShell or CMD (with ssh and gawk in PATH):
 
+Save this code to a standalone file (e.g., C:\tools\cisco-alias.awk):
+
+```
+    /^Exec mode aliases:/ { in_aliases = 1; next }
+/^[A-Za-z].*aliases:/ { in_aliases = 0; next }
+!in_aliases { next }
+/^[[:space:]]*$/ { next }
+$1 ~ /^(h|lo|no|p|r|s|u|un|w)$/ { next }
+NF >= 2 {
+  line = $0
+  gsub(/\r/, "", line)
+  gsub(/^[[:space:]]+|[[:space:]]+$/, "", line)
+  gsub(/[[:space:]]+/, " ", line)
+  alias_name = $1
+  rest = substr(line, length(alias_name) + 2)
+  cmd[alias_name] = rest
+  keys[++n] = alias_name
+}
+END {
+  for (i = 1; i <= n; i++) {
+    for (j = i + 1; j <= n; j++) {
+      if (keys[i] > keys[j]) {
+        tmp = keys[i]
+        keys[i] = keys[j]
+        keys[j] = tmp
+      }
+    }
+  }
+
+  for (i = 1; i <= n; i++) {
+    k = keys[i]
+    print "no alias exec " k " " cmd[k]
+  }
+  print ""
+  for (i = 1; i <= n; i++) {
+    k = keys[i]
+    print "alias exec " k " " cmd[k]
+  }
+}
+```
+
+Then run
+
+```
 ssh mhubbard@192.168.10.253 "show aliases" | awk -f C:\tools\cisco-alias.awk
-
-
+```
 
 ## Ping IPv6
 
