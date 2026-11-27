@@ -407,14 +407,21 @@ I use PowerShell on Windows
 
 **Default switch (192.168.10.253) and default username ($env:USERNAME)**
 
+```
 .\cisco-alias.ps1
+```
 
 **Positional IP only**
+
+```
 .\cisco-alias.ps1 192.168.10.254
+```
 
 **Named IP and username**
-.\cisco-alias.ps1 -SwitchIp 192.168.10.254 -User admin
 
+```
+.\cisco-alias.ps1 -SwitchIp 192.168.10.254 -User admin
+```
 ---
 
 #### PowerShell Code
