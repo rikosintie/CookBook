@@ -403,47 +403,70 @@ As you can see, line 9996 is a mess. If you do that over and over your history w
 
 ## Windows
 
-If using PowerShell or CMD (with ssh and gawk in PATH):
+I use PowerShell on Windows
 
-Save this code to a standalone file (e.g., C:\tools\cisco-alias.awk):
+# Default switch (192.168.10.253) and default username ($env:USERNAME)
+.\cisco-alias.ps1
+
+# Positional IP only
+.\cisco-alias.ps1 192.168.10.254
+
+# Named IP and username
+.\cisco-alias.ps1 -SwitchIp 192.168.10.254 -User admin
+
+---
+
+#### PowerShell Code
+
+Save this as `cisco-alias.ps1` in your tools folder:
 
 ```
-    /^Exec mode aliases:/ { in_aliases = 1; next }
-/^[A-Za-z].*aliases:/ { in_aliases = 0; next }
-!in_aliases { next }
-/^[[:space:]]*$/ { next }
-$1 ~ /^(h|lo|no|p|r|s|u|un|w)$/ { next }
-NF >= 2 {
-  line = $0
-  gsub(/\r/, "", line)
-  gsub(/^[[:space:]]+|[[:space:]]+$/, "", line)
-  gsub(/[[:space:]]+/, " ", line)
-  alias_name = $1
-  rest = substr(line, length(alias_name) + 2)
-  cmd[alias_name] = rest
-  keys[++n] = alias_name
-}
-END {
-  for (i = 1; i <= n; i++) {
-    for (j = i + 1; j <= n; j++) {
-      if (keys[i] > keys[j]) {
-        tmp = keys[i]
-        keys[i] = keys[j]
-        keys[j] = tmp
-      }
-    }
+function Get-IosNoAliases {
+  [CmdletBinding()]
+  param(
+    [Parameter(Position = 0)]
+    [string]$SwitchIp = '192.168.10.253',
+
+    [string]$User = $env:USERNAME,
+
+    [string]$InputFile,
+
+    [string]$OutFile
+  )
+
+  if ($InputFile) {
+    $rawLines = Get-Content -Path $InputFile -ErrorAction Stop
+  }
+  else {
+    $rawLines = ssh.exe "$User@$SwitchIp" "show running-config | include ^alias"
   }
 
-  for (i = 1; i <= n; i++) {
-    k = keys[i]
-    print "no alias exec " k " " cmd[k]
+  $parsed = $rawLines |
+    ForEach-Object { $_.Trim() } |
+    Where-Object { $_ -match '^alias\s+(\S+)\s+(\S+)\s+(.+)$' } |
+    ForEach-Object {
+      [PSCustomObject]@{
+        Name     = $Matches[2]
+        Mode     = $Matches[1]
+        Original = $_
+        NoCmd    = "no $_"
+      }
+    } |
+    Sort-Object -Property Name, Mode
+
+  $noList     = @($parsed.NoCmd)
+  $sortedList = @($parsed.Original)
+
+  if ($OutFile) {
+    @($noList; ''; $sortedList) | Set-Content -Path $OutFile
   }
-  print ""
-  for (i = 1; i <= n; i++) {
-    k = keys[i]
-    print "alias exec " k " " cmd[k]
-  }
+
+  $noList
+  ''
+  $sortedList
 }
+
+Get-IosNoAliases @args
 ```
 
 Then run
