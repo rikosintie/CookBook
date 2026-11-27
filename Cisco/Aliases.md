@@ -405,13 +405,14 @@ As you can see, line 9996 is a mess. If you do that over and over your history w
 
 I use PowerShell on Windows
 
-# Default switch (192.168.10.253) and default username ($env:USERNAME)
+**Default switch (192.168.10.253) and default username ($env:USERNAME)**
+
 .\cisco-alias.ps1
 
-# Positional IP only
+**Positional IP only**
 .\cisco-alias.ps1 192.168.10.254
 
-# Named IP and username
+**Named IP and username**
 .\cisco-alias.ps1 -SwitchIp 192.168.10.254 -User admin
 
 ---
