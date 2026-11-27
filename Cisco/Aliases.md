@@ -56,6 +56,161 @@ Exec mode aliases:
     tlen                  terminal length
 ```
 
+## Creating IOS_XE aliases
+
+The XE platform supports exec mode aliases and config mode aliases.
+
+Common alias Mode Keywords
+
+- exec — Active in user EXEC (>) and privileged EXEC (#) modes (for show, clear, ping, reload, etc.).
+- configure — Active in global configuration mode ((config)#). Any EXEC-level command you expand here needs do in front of it (for example, alias configure dw do write).
+- interface — Active in interface configuration mode ((config-if)#) (for shortcuts to interface subcommands like switchport or ip address).
+-Other configuration submodes — Depending on your IOS-XE image and feature set, you can also bind aliases to specific submodes such as line, router, route-map, policy-map, class-map, ip-access-list, and others.
+
+### exec mode aliases
+
+All aliases use the format `alias <mode> <name> <command>`. For example:
+
+```
+alias show sri show running-config interface
+```
+
+To use it 
+
+```
+sri g1/0/11
+LAB_3850#sri g1/0/11
+Building configuration...
+
+Current configuration : 191 bytes
+!
+interface GigabitEthernet1/0/11
+ switchport access vlan 10
+ ipv6 nd raguard attach-policy HOST_POLICY
+ storm-control broadcast level 1.00 0.50
+ storm-control multicast level 1.00 0.50
+end
+```
+
+### Interface mode
+
+```
+LAB_3850(config)#alias interface scont storm-control broadcast level 1.00 0.50
+```
+
+```
+LAB_3850(config)#int g1/0/11
+LAB_3850(config-if)#scont
+LAB_3850(config-if)#end
+
+LAB_3850(config-if)#do sh run int g1/0/11
+Building configuration...
+
+Current configuration : 150 bytes
+!
+interface GigabitEthernet1/0/11
+ switchport access vlan 10
+ ipv6 nd raguard attach-policy HOST_POLICY
+ storm-control multicast level 1.00 0.50
+
+LAB_3850(config)#int g1/0/11
+LAB_3850(config-if)#scont
+LAB_3850(config-if)#end
+LAB_3850#sri g1/0/11
+Building configuration...
+
+Current configuration : 191 bytes
+!
+interface GigabitEthernet1/0/11
+ switchport access vlan 10
+ ipv6 nd raguard attach-policy HOST_POLICY
+ storm-control broadcast level 1.00 0.50
+ storm-control multicast level 1.00 0.50
+end
+```
+
+## My aliases
+
+Every environment is different you you will need to create aliases for your environment. Here are the aliases I have on a small network that is L2 only, a firewall does the routing. I need more security focused aliases - dhpc snoopping, arp inspection,etc. for this customer.
+
+```
+alias exec boff event manager run BEACON-OFF
+alias exec bon event manager run BEACON-ON
+alias exec cdhcpd clear ip dhcp snooping database statistics
+alias exec cdhcps clear ip dhcp snooping statistics
+alias exec cic clear counters
+alias exec conft configure terminal
+alias exec dai show ip arp inspection
+alias exec daiacl show arp access-list STATIC_HOSTS
+alias exec daii show ip arp inspection interfaces
+alias exec dail show ip arp inspection log
+alias exec dais show ip arp inspection statistics
+alias exec daisys show logging | include DAI
+alias exec daiv show ip arp inspection statistics vlan
+alias configure dw do write
+alias exec errd show interfaces status err-disabled
+alias exec pgw ping 10.100.130.253
+alias exec pgwv ping 172.168.1.253
+alias exec ping6multi ping ipv6 ff02::1
+alias exec sa show aliases
+alias exec scdp show cdp neighbors
+alias exec sdhcp show ip dhcp snooping
+alias exec sdhcpb sh ip dhcp snooping binding
+alias exec sdhcps sh ip dhcp snooping statistic
+alias exec sdiff show archive config differences
+alias exec sgw show run | i default-gateway
+alias exec shoretel show int des | i < Shoretel
+alias exec sid show interface description
+alias exec sie show interfaces counters errors
+alias exec sii show ip interface brief | e una
+alias exec sis show interfaces status | include
+alias exec slldp show lldp neighbors
+alias exec smac show mac address-table
+alias exec smaci show mac address-table interface
+alias exec sntp show ntp associations
+alias exec spoe show power inline | i on
+alias exec sps show port-security
+alias exec spsa show port-security address
+alias exec sr show run
+alias exec sri show run interface
+alias exec ssec show logging | include ERR_DISABLE|PSECURE|DAI|STORM|BPDUGUARD|DHCP_SNOOPING|LOOPGUARD|ROOTGUARD
+alias exec sstorm show storm-control
+alias exec stp show spanning-tree summary
+alias exec stpr show spanning-tree root
+alias exec strunk show interfaces trunk
+alias exec svlan show vlan brief
+alias exec tlen terminal length
+```
+
+---
+
+**Note: bon/boff also requires an EEM script**
+
+Not all Cisco IOS-XE switches have a beacon LED. My `WS-C3850-48U` doesn't
+
+```
+event manager applet BEACON-ON
+ event none
+ action 1.0 if $_none_argc eq "0"
+ action 1.1  set sw "1"
+ action 1.2 else
+ action 1.3  set sw "$_none_arg1"
+ action 1.4 end
+ action 2.0 cli command "enable"
+ action 2.1 cli command "conf t"
+ action 2.2 cli command "hw-module beacon on switch $sw"
+event manager applet BEACON-OFF
+ event none
+ action 1.0 if $_none_argc eq "0"
+ action 1.1  set sw "1"
+ action 1.2 else
+ action 1.3  set sw "$_none_arg1"
+ action 1.4 end
+ action 2.0 cli command "enable"
+ action 2.1 cli command "conf t"
+ action 2.2 cli command "hw-module beacon off switch $sw"
+```
+
 ## Ordering Aliases
 
 Having the aliases sorted alphabetically makes them a lot easier to use. Cisco displays aliases by the order entered, not alphabetically. Since you create aliases on the fly, they are not in alphabetical order. The only way to order the after the fact is to delete and re-enter them. You do that a couple ways:
@@ -70,7 +225,7 @@ Having the aliases sorted alphabetically makes them a lot easier to use. Cisco d
 
 ---
 
-### A Mac/Linux one shot
+### A Mac/Linux one-shot
 
 Paste this into the terminal. Change the `username` and `ip address` to match your environment.
 
@@ -138,12 +293,15 @@ no alias exec ping6multi ping ipv6 ff02::1
 no alias exec sa show aliases
 no alias exec svlan show vlan brief
 no alias exec tlen terminal length
+alias exec conft configure terminal
+alias configure dw do write
 
 alias exec boff event manager run BEACON-OFF
 alias exec bon event manager run BEACON-ON
 alias exec cdhcpd clear ip dhcp snooping database statistics
 alias exec cdhcps clear ip dhcp snooping statistics
 alias exec cic clear counters
+alias exec conft configure terminal
 alias exec dai show ip arp inspection
 alias exec daiacl show arp access-list STATIC_HOSTS
 alias exec daii show ip arp inspection interfaces
@@ -151,6 +309,7 @@ alias exec dail show ip arp inspection log
 alias exec dais show ip arp inspection statistics
 alias exec daisys show logging | include DAI
 alias exec daiv show ip arp inspection statistics vlan
+alias configure dw do write
 alias exec errd show interfaces status err-disabled
 alias exec pgw ping 10.100.130.253
 alias exec pgwv ping 172.168.1.253
