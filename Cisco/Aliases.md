@@ -92,6 +92,17 @@ interface GigabitEthernet1/0/11
 end
 ```
 
+### do mode
+
+```
+LAB_3850#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+LAB_3850(config)#alias configure dw do write
+LAB_3850(config)#dw
+Building configuration...
+[OK]
+```
+
 ### Interface mode
 
 ```
