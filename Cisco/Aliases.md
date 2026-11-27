@@ -531,6 +531,3 @@ Reply to request 0 received from FE80::82BE:AFFF:FEE1:CBF5, 49 ms
 Reply to request 0 received from FE80::E630:22FF:FE24:2D2A, 49 ms
 Reply to request 0 received from FE80::E630:22FF:FE24:2D2A, 49 ms
 ```
-
-*************************************************************
-^```
