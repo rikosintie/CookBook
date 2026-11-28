@@ -488,8 +488,19 @@ function Get-IosNoAliases {
     $rawLines = Get-Content -Path $InputFile -ErrorAction Stop
   }
   else {
-    $rawLines = ssh.exe "$User@$SwitchIp" "show running-config | include ^alias"
+    $rawLines = ssh.exe "$User@$SwitchIp" "show running-config | include ^alias" 2>&1
   }
+
+$textLines = @($rawLines | ForEach-Object { "$_" } | Where-Object { $_.Trim() -ne '' })
+  if (-not $textLines -or ($textLines -match '^%\s*(Invalid input|Authorization failed)')) {
+    Write-Warning @"
+- Command failed or returned no aliases on $SwitchIp.
+- Check for conflicting aliases like 'alias exec show interfaces counters errors' or the user's privilege level.
+- If an alias name is 'show' by mistake the whole command fails.
+"@
+    return
+  }
+
 
   $parsed = $rawLines |
     ForEach-Object { $_.Trim() } |
