@@ -480,6 +480,101 @@ Examples
 ```
 ---
 
+### SSH issues
+
+Windows 11 uses modern ciphers by default. If you are connecting to an older switch you will probably receive the following message:
+
+```
+PS C:\Users\mhubbard.PU\Documents\04_tools> .\Cisco-alias.ps1
+Unable to negotiate with 192.168.10.253 port 22: no matching key exchange method found. Their offer: diffie-hellman-group14-sha1
+```
+
+Windows OpenSSH stores the per-user SSH client config at 
+
+```
+$env:USERPROFILE\.ssh\config 
+```
+
+C:\Users\mhubbard.PU\.ssh\config in my case. 
+
+#### Add Legacy KEX to the User SSH Config
+
+1. Ensure .ssh and config Exist
+
+**Verification:**
+
+```
+PS C:\Users\mhubbard.PU\Documents\04_tools>  Test-Path "$env:USERPROFILE\.ssh\config"
+True
+```
+
+If you receive false, create the ssh directory and config file:
+
+```
+$sshDir = "$env:USERPROFILE\.ssh"
+$sshCfg = "$sshDir\config"
+if (-not (Test-Path $sshDir)) { New-Item -Path $sshDir -ItemType Directory -Force | Out-Null }
+if (-not (Test-Path $sshCfg)) { New-Item -Path $sshCfg -ItemType File -Force | Out-Null }
+```
+
+#### Add legacy cipehrs
+
+You can add just one host. Since I'm at many customers I will add all three `RFC1918` blocks
+
+```
+Add-Content -Path "$env:USERPROFILE\.ssh\config" -Value @"
+
+Host 192.168.*
+KexAlgorithms +diffie-hellman-group14-sha1,diffie-hellman-group1-sha1,diffie-hellman-group-exchange-sha1
+HostKeyAlgorithms +ssh-rsa,ssh-dss
+PubkeyAcceptedAlgorithms +ssh-rsa,ssh-dss
+Ciphers +aes128-cbc,aes192-cbc,aes256-cbc,3des-cbc
+"@
+
+Add-Content -Path "$env:USERPROFILE\.ssh\config" -Value @"
+
+Host 10.*
+KexAlgorithms +diffie-hellman-group14-sha1,diffie-hellman-group1-sha1,diffie-hellman-group-exchange-sha1
+HostKeyAlgorithms +ssh-rsa,ssh-dss
+PubkeyAcceptedAlgorithms +ssh-rsa,ssh-dss
+Ciphers +aes128-cbc,aes192-cbc,aes256-cbc,3des-cbc
+"@
+
+Add-Content -Path "$env:USERPROFILE\.ssh\config" -Value @"
+
+Host 172.*
+KexAlgorithms +diffie-hellman-group14-sha1,diffie-hellman-group1-sha1,diffie-hellman-group-exchange-sha1
+HostKeyAlgorithms +ssh-rsa,ssh-dss
+PubkeyAcceptedAlgorithms +ssh-rsa,ssh-dss
+Ciphers +aes128-cbc,aes192-cbc,aes256-cbc,3des-cbc
+"@
+```
+
+Display the config file:
+
+```
+PS C:\Users\mhubbard.PU> cd .\.ssh\
+PS C:\Users\mhubbard.PU\.ssh> cat .\config
+PS C:\Users\mhubbard.PU\.ssh> cat config
+
+Host 10.*
+KexAlgorithms +diffie-hellman-group14-sha1,diffie-hellman-group1-sha1,diffie-hellman-group-exchange-sha1
+HostKeyAlgorithms +ssh-rsa,ssh-dss
+PubkeyAcceptedAlgorithms +ssh-rsa,ssh-dss
+Ciphers +aes128-cbc,aes192-cbc,aes256-cbc,3des-cbc
+
+Host 172.*
+KexAlgorithms +diffie-hellman-group14-sha1,diffie-hellman-group1-sha1,diffie-hellman-group-exchange-sha1
+HostKeyAlgorithms +ssh-rsa,ssh-dss
+PubkeyAcceptedAlgorithms +ssh-rsa,ssh-dss
+Ciphers +aes128-cbc,aes192-cbc,aes256-cbc,3des-cbc
+
+Host 192.168.*
+KexAlgorithms +diffie-hellman-group14-sha1,diffie-hellman-group1-sha1,diffie-hellman-group-exchange-sha1
+HostKeyAlgorithms +ssh-rsa,ssh-dss
+PubkeyAcceptedAlgorithms +ssh-rsa,ssh-dss
+Ciphers +aes128-cbc,aes192-cbc,aes256-cbc,3des-cbc
+```
 
 ## IPv6
 
