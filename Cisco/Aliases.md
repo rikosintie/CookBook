@@ -1,6 +1,65 @@
 # Cisco IOS XE Aliases
 
-You can create custom aliases for commands that you run over and over. It's similar to creating aliases on BASH/ZSH under Mac/Linux except that you can't put a `$1` or `$2` to pass arguments. It's a good idea to come up with a naming convention for the aliases. I start aliases with:
+You can create custom aliases for commands that you run over and over. It's similar to creating aliases on BASH/ZSH under Mac/Linux except that you can't put a `$1` or `$2` to pass arguments. However, an alias like `alias exec sri show run interface` will display the running config for g1/0/1 is you type:
+
+```
+sri g1/0/1
+Building configuration...
+
+Current configuration : 411 bytes
+!
+interface GigabitEthernet1/0/1
+ description < Office Ubiquiti >
+ switchport trunk native vlan 10
+ switchport trunk allowed vlan 10,30,60
+ switchport mode trunk
+ device-tracking attach-policy DT-NOTRACK
+ ip arp inspection trust
+ ipv6 nd raguard attach-policy HOST_POLICY
+ storm-control broadcast level 1.00 0.50
+ storm-control multicast level 1.00 0.50
+ ip nbar protocol-discovery
+ ip dhcp snooping trust
+end
+```
+
+or
+
+```
+LAB_3850#show run interface lo0                  
+Building configuration...
+
+Current configuration : 90 bytes
+!
+interface Loopback0
+ description Always-up
+ ip address 10.10.10.10 255.255.255.255
+end
+```
+
+That allows you to create aliases that accept run time inputs.
+
+Another example is `alias exec cic clear counter` to clear interface counters. If you run:
+
+```
+cic
+Clear "show interface" counters on all interfaces [confirm]
+```
+
+It clears all interface counters. But if you run:
+
+```
+LAB_3850#cic g1/0/1
+Clear "show interface" counters on this interface [confirm]
+```
+
+It only clears the counters on interface g1/0/1
+
+---
+
+## Naming aliases
+
+It's a good idea to come up with a naming convention for the aliases. I start aliases with:
 
  - c for clear
  - dai for Dynamic Arp Inspection
@@ -553,9 +612,7 @@ Ciphers +aes128-cbc,aes192-cbc,aes256-cbc,3des-cbc
 Display the config file:
 
 ```
-PS C:\Users\mhubbard.PU> cd .\.ssh\
-PS C:\Users\mhubbard.PU\.ssh> cat .\config
-PS C:\Users\mhubbard.PU\.ssh> cat config
+Get-Content "$env:USERPROFILE\.ssh\config" 
 
 Host 10.*
 KexAlgorithms +diffie-hellman-group14-sha1,diffie-hellman-group1-sha1,diffie-hellman-group-exchange-sha1
