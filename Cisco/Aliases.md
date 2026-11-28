@@ -1,6 +1,6 @@
 # Cisco IOS XE Aliases
 
-You can create custom aliases for commands that you run over and over. It's similar to creating aliases on BASH/ZSH under Mac/Linux except that you can't put a `$1` or `$2` to pass arguments. However, an alias like `alias exec sri show run interface` will display the running config for g1/0/1 is you type:
+You can create custom aliases for commands that you run over and over. It's similar to creating aliases on BASH/ZSH under Mac/Linux except that you can't put a `$1` or `$2` to pass arguments. However, an alias like `alias exec sri show run interface` will display the running config for g1/0/1 if you type:
 
 ```
 sri g1/0/1
@@ -203,7 +203,7 @@ end
 
 ## My aliases
 
-Every environment is different you you will need to create aliases for your environment. Here are the aliases I have on a small network that is L2 only, a firewall does the routing. I need more security focused aliases - dhpc snoopping, arp inspection,etc. for this customer.
+Every environment is different. You will need to create aliases for your environment. Here are the aliases I have on a small network that is L2 only, a firewall does the routing. I need more security focused aliases for this network - `dhcp snooping`, `arp inspection`, etc. In a larger environment you will probably need aliases for routing protocols, AAA, etc.
 
 ```
 alias exec boff event manager run BEACON-OFF
@@ -285,10 +285,10 @@ event manager applet BEACON-OFF
 
 ## Ordering Aliases
 
-Having the aliases sorted alphabetically makes them a lot easier to use. Cisco displays aliases by the order entered, not alphabetically. Since you create aliases on the fly, they are not in alphabetical order. The only way to order the after the fact is to delete and re-enter them. You do that a couple ways:
+Having the aliases sorted alphabetically makes them a lot easier to use. Cisco displays aliases by the order entered, not alphabetically. Since you create aliases on the fly, they are not in alphabetical order. The only way to reorder after the fact is to delete and re-enter them. You do that a couple ways:
 
 - do `show run | i alias`. then copy and paste into Excel, remove all delimiters when it opens the import dialog, then `sort` ascending, add `no`, etc.
-- Run the function below. It only works on Mac/Linux even if you installed `core-utils`.
+- Run the function below. It only works on Mac/Linux even if you installed `core-utils` on Windows 11.
 - Run the Windows specific code after the Mac/Linux version
 
 ---
@@ -299,7 +299,9 @@ Having the aliases sorted alphabetically makes them a lot easier to use. Cisco d
 
 ### A Mac/Linux one-shot
 
-Paste this into the terminal. Change the `username` and `ip address` to match your environment.
+Paste this into the terminal. Change the `username` and `ip address` to match your environment. 
+
+**NOTE:** This adds all of the code to your `history` file. It's cleaner to use the function presented after the code block.
 
 ```
 ssh mhubbard@192.168.10.253 "show aliases" | awk '
@@ -394,7 +396,7 @@ alias exec svlan show vlan brief
 alias exec tlen terminal length
 ```
 
-Copy the output, paste into config mode and do a writer mem.
+Copy the output, paste into config mode and do a write mem.
 
 ## Create a function in zsh
 
@@ -446,14 +448,14 @@ cisco-alias() {
 ```
 Then run `source ~/.zshrc` to reload
 
-That is much better, pasting that code and running it from the cli leaves all of it in your history. You end up with:
+Creating the function is much better, pasting that code and running it from the cli leaves all of it in your history. You end up with:
 
 ```
 9996  ssh mhubbard@192.168.10.253 "show aliases" | awk '\n  /^Exec mode aliases:/ { header = $0; next }\n  $1 ~ /^(h|lo|no|p|r|s|u|un|w)$/ { next }\n  NF >= 2 {\n    lines[++n] = $0\n  }\n  END {\n    if (header != "") print header\n    for (i = 1; i <= n; i++) {\n      for (j = i + 1; j <= n; j++) {\n        split(lines[i], a, /[[:space:]]+/)\n        split(lines[j], b, /[[:space:]]+/)\n        if (a[1] > b[1]) {\n          tmp = lines[i]\n          lines[i] = lines[j]\n          lines[j] = tmp\n        }\n      }\n    }\n    prev = ""\n    for (i = 1; i <= n; i++) {\n      split(lines[i], f, /[[:space:]]+/)\n      ch = substr(f[1], 1, 1)\n      if (prev != "" && ch != prev) print "------Next Group------"\n      prev = ch\n      print lines[i]\n    }\n  }\n'
  10000  cisco-alias
 ```
 
-As you can see, line 9996 is a mess. If you do that over and over your history will huge.
+As you can see, line 9996 is a mess. If you do that over and over your history will be huge.
 
 ### Examples
 
@@ -462,7 +464,7 @@ As you can see, line 9996 is a mess. If you do that over and over your history w
 
 ## Windows
 
-I use PowerShell on Windows
+I use PowerShell on Windows since it doesn't have `awk` even if `core-utils‘ is installed
 
 #### PowerShell Code
 
@@ -556,7 +558,7 @@ $env:USERPROFILE\.ssh\config
 
 C:\Users\mhubbard.PU\.ssh\config in my case. 
 
-#### Add Legacy KEX to the User SSH Config
+#### Add Legacy ciphers to the User SSH Config
 
 1. Ensure .ssh and config Exist
 
@@ -576,9 +578,9 @@ if (-not (Test-Path $sshDir)) { New-Item -Path $sshDir -ItemType Directory -Forc
 if (-not (Test-Path $sshCfg)) { New-Item -Path $sshCfg -ItemType File -Force | Out-Null }
 ```
 
-#### Add legacy cipehrs
+#### Add the ciphers
 
-You can add just one host. Since I'm at many customers I will add all three `RFC1918` blocks
+You can add just one host by replacing 192.168.* with an ip address. Since I'm at many customers I will add all three `RFC1918` blocks
 
 ```
 Add-Content -Path "$env:USERPROFILE\.ssh\config" -Value @"
