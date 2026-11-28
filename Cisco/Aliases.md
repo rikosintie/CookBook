@@ -475,9 +475,10 @@ function Get-IosNoAliases {
   [CmdletBinding()]
   param(
     [Parameter(Position = 0)]
-    [string]$SwitchIp = '192.168.10.253',
+    [string]$ip = '192.168.10.253',
 
-    [string]$User = $env:USERNAME,
+    [Parameter(Position = 1)]
+    [string]$user = $env:USERNAME,
 
     [string]$InputFile,
 
@@ -488,21 +489,20 @@ function Get-IosNoAliases {
     $rawLines = Get-Content -Path $InputFile -ErrorAction Stop
   }
   else {
-    $rawLines = ssh.exe "$User@$SwitchIp" "show running-config | include ^alias" 2>&1
+    $rawLines = ssh.exe "$user@$ip" "show running-config | include ^alias" 2>&1
   }
 
-$textLines = @($rawLines | ForEach-Object { "$_" } | Where-Object { $_.Trim() -ne '' })
+  $textLines = @($rawLines | ForEach-Object { "$_" } | Where-Object { $_.Trim() -ne '' })
   if (-not $textLines -or ($textLines -match '^%\s*(Invalid input|Authorization failed)')) {
     Write-Warning @"
-- Command failed or returned no aliases on $SwitchIp.
+- Command failed or returned no aliases on $ip.
 - Check for conflicting aliases like 'alias exec show interfaces counters errors' or the user's privilege level.
 - If an alias name is 'show' by mistake the whole command fails.
 "@
     return
   }
 
-
-  $parsed = $rawLines |
+  $parsed = $textLines |
     ForEach-Object { $_.Trim() } |
     Where-Object { $_ -match '^alias\s+(\S+)\s+(\S+)\s+(.+)$' } |
     ForEach-Object {
@@ -548,7 +548,7 @@ Examples
 **Named IP and username**
 
 ```
-.\cisco-alias.ps1 -SwitchIp 192.168.10.254 -User admin
+.\cisco-alias.ps1 -ip 192.168.10.254 -user admin
 ```
 ---
 
