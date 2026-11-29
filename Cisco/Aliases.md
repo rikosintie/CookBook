@@ -133,24 +133,37 @@ All aliases use the format `alias <mode> <name> <command>`.
 For example:
 
 ```
-alias exec sri show running-config interface
+alias exec sdhcp show ip dhcp snooping
 ```
 
 To use it 
 
 ```
-sri g1/0/11
-LAB_3850#sri g1/0/11
-Building configuration...
-
-Current configuration : 191 bytes
-!
-interface GigabitEthernet1/0/11
- switchport access vlan 10
- ipv6 nd raguard attach-policy HOST_POLICY
- storm-control broadcast level 1.00 0.50
- storm-control multicast level 1.00 0.50
-end
+LAB_3850#sdhcpb
+MacAddress          IpAddress        Lease(sec)  Type           VLAN  Interface
+------------------  ---------------  ----------  -------------  ----  --------------------
+DC:56:E7:49:61:D3   192.168.10.142   23657       dhcp-snooping   10    GigabitEthernet1/0/41
+9C:8C:D8:C9:17:AE   192.168.10.144   27880       dhcp-snooping   10    GigabitEthernet1/0/45
+00:9D:6B:A0:45:28   192.168.10.105   15045       dhcp-snooping   10    GigabitEthernet1/0/45
+9C:DA:A8:DA:6C:29   192.168.10.137   26196       dhcp-snooping   10    GigabitEthernet1/0/45
+2A:38:72:30:E7:AE   192.168.10.113   28706       dhcp-snooping   10    GigabitEthernet1/0/23
+68:54:5A:71:04:3A   192.168.10.149   12382       dhcp-snooping   10    GigabitEthernet1/0/45
+3E:EF:41:6D:0E:FF   192.168.10.114   28761       dhcp-snooping   10    GigabitEthernet1/0/45
+B0:3F:64:C5:C6:53   192.168.10.127   16942       dhcp-snooping   10    GigabitEthernet1/0/45
+F8:30:02:36:A6:09   192.168.10.107   19798       dhcp-snooping   10    GigabitEthernet1/0/45
+96:DD:21:7A:29:69   192.168.10.123   23089       dhcp-snooping   10    GigabitEthernet1/0/45
+64:52:99:69:FD:20   192.168.10.13    28343       dhcp-snooping   10    GigabitEthernet1/0/4
+A4:30:7A:89:75:E4   192.168.10.129   27808       dhcp-snooping   10    GigabitEthernet1/0/45
+88:A2:9E:43:4D:DE   192.168.10.141   28689       dhcp-snooping   10    GigabitEthernet1/0/9
+88:A2:9E:43:4D:DF   192.168.10.122   28688       dhcp-snooping   10    GigabitEthernet1/0/45
+28:D0:EA:93:2A:42   192.168.10.143   15382       dhcp-snooping   10    GigabitEthernet1/0/45
+24:28:FD:28:AE:26   192.168.10.139   24870       dhcp-snooping   10    GigabitEthernet1/0/5
+C0:6C:0C:32:9D:E0   192.168.10.138   21547       dhcp-snooping   10    GigabitEthernet1/0/45
+BC:9F:E4:C3:42:CA   192.168.10.133   24404       dhcp-snooping   10    GigabitEthernet1/0/23
+DE:5F:2D:7E:72:9D   192.168.10.136   28172       dhcp-snooping   10    GigabitEthernet1/0/23
+1E:CE:F2:D3:D7:7F   192.168.10.151   3348        dhcp-snooping   10    GigabitEthernet1/0/45
+AC:E0:10:EE:58:02   192.168.10.148   20830       dhcp-snooping   10    GigabitEthernet1/0/45
+Total number of bindings: 21
 ```
 
 ### do mode
