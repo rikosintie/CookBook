@@ -15,28 +15,6 @@ extra_javascript = [
   "https://cdn.jsdelivr.net/npm/asciinema-player@3.8.0/dist/bundle/asciinema-player.min.js",
 ]
 
-nav = [
-  { "Home" = "README.md" },
-  { "Aruba" = [
-    { "HPE" = [
-      { "Overview" = "Aruba/HPE/README.md" },
-    ] },
-    { "CX" = [
-      { "Overview" = "Aruba/CX/README.md" },
-    ] },
-  ] },
-  { "Cisco" = [
-    { "IOS" = [
-      { "Overview" = "Cisco/IOS/README.md" },
-    ] },
-    { "IOS-XE" = [
-      { "Overview" = "Cisco/IOS-XE/README.md" },
-    ] },
-    { "NX" = [
-      { "Overview" = "Cisco/NX/README.md" },
-    ] },
-  ] },
-]
 
 [project.theme]
 name = "material"
