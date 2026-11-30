@@ -127,3 +127,8 @@ dmypy.json
 
 # Pyre type checker
 .pyre/
+site/
+
+# Reference docs
+zensical-migration-reference.md
+zensical-migration-reference.html
