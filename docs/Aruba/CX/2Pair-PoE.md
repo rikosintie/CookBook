@@ -1,4 +1,6 @@
-# ARUBA-SA-20220418-PLWB01 :: Aruba Class-6 PoE Switches and Unify IP Phones PoE Incompatibility Issues (Rev-1)
+# CX 2 wire PoE inrush
+
+ARUBA-SA-20220418-PLWB01 :: Aruba Class-6 PoE Switches and Unify IP Phones PoE Incompatibility Issues (Rev-1)
 
 **For AOS-CX Products:**
 
