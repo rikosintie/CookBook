@@ -1,3 +1,5 @@
+# TACACS+ Setup
+
 aaa new-model
 !
 !
@@ -6,7 +8,7 @@ aaa group server tacacs+ Customer
  server name Customer1
  server name Customer2
 !
-aaa authentication fail-message ^CCCCCC Access Denied TACACS+ authentication failure^C
+aaa authentication fail-message ^ Access Denied TACACS+ authentication failure^
 aaa authentication login default group tacacs+ local
 aaa authentication login tacacs-login group tacacs+ local
 aaa authentication login Customer group tacacs+ local
