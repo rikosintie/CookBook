@@ -151,3 +151,69 @@ generic = true
 [project.markdown_extensions.footnotes]
 [project.markdown_extensions.tables]
 [project.markdown_extensions."pymdownx.mark"]
+
+nav = [
+  { "Home" = "README.md" },
+  { "Aruba" = [
+    { "CX" = [
+    { "2Pair Poe" = "Aruba/CX/2Pair-PoE.md" },
+    { "Alias" = "Aruba/CX/alias.md" },
+    { "Bash" = "Aruba/CX/Bash.md" },
+    { "Mgmt Interface" = "Aruba/CX/mgmt-interface.md" },
+    { "Overview" = "Aruba/CX/readme.md" },
+    { "Reverse Shell" = "Aruba/CX/reverse-shell.md" },
+    { "Tacacs" = "Aruba/CX/TACACS.md" },
+    { "Usb Operation" = "Aruba/CX/USB-Operation.md" },
+    { "Weakciphers" = "Aruba/CX/WeakCiphers.md" },
+  ] }},
+    { "HPE" = [
+    { "2930M Stacking" = "Aruba/HPE/2930m-stacking.md" },
+    { "802.1X Wired" = "Aruba/HPE/802.1x-wired.md" },
+    { "Alias" = "Aruba/HPE/Alias.md" },
+    { "Ap Profile" = "Aruba/HPE/AP_Profile.md" },
+    { "Arp Protect" = "Aruba/HPE/ARP-Protect.md" },
+    { "Backup" = "Aruba/HPE/Backup.md" },
+    { "Banner Motd" = "Aruba/HPE/Banner-MoTD.md" },
+    { "Cpu Process" = "Aruba/HPE/CPU-Process.md" },
+    { "Device Profiles" = "Aruba/HPE/Device-Profiles.md" },
+    { "Dhcp Snooping" = "Aruba/HPE/DHCP-Snooping.md" },
+    { "Dhcp" = "Aruba/HPE/DHCP.md" },
+    { "Disable Ipv6" = "Aruba/HPE/disable-IPv6.md" },
+    { "Display" = "Aruba/HPE/display.md" },
+    { "Dynamicsegmentation" = "Aruba/HPE/DynamicSegmentation.md" },
+    { "Hpe Tacacs" = "Aruba/HPE/HPE-TACACS.md" },
+    { "Https" = "Aruba/HPE/HTTPS.md" },
+    { "Ntp" = "Aruba/HPE/ntp.md" },
+    { "Oobm" = "Aruba/HPE/OOBM.md" },
+    { "Ospf Auth" = "Aruba/HPE/OSPF-Auth.md" },
+    { "Password Recovery" = "Aruba/HPE/Password-Recovery.md" },
+    { "Per Vlan Icmp Unreachable" = "Aruba/HPE/Per-Vlan-ICMP-Unreachable.md" },
+    { "Overview" = "Aruba/HPE/readme.md" },
+    { "Ssh Keys" = "Aruba/HPE/SSH-Keys.md" },
+    { "Ssh" = "Aruba/HPE/SSH.md" },
+    { "Tftp Ipv4 Ipv6" = "Aruba/HPE/TFTP-IPv4-IPv6.md" },
+    { "Weakciphers" = "Aruba/HPE/WeakCiphers.md" },
+  ] }},
+  ] }},
+  { "Cisco" = [
+    { "Overview" = "Cisco/index.md" },
+    { "IOS" = [
+    { "Overview" = "Cisco/IOS/README.md" },
+  ] }},
+    { "IOS-XE" = [
+    { "Aliases" = "Cisco/IOS-XE/Aliases.md" },
+    { "Archive Configs" = "Cisco/IOS-XE/Archive_configs.md" },
+    { "Check Tcp Ports" = "Cisco/IOS-XE/check_tcp_ports.md" },
+    { "Check Udp Ports" = "Cisco/IOS-XE/check_udp_ports.md" },
+    { "Harden Ssh" = "Cisco/IOS-XE/harden_ssh.md" },
+    { "Overview" = "Cisco/IOS-XE/index.md" },
+    { "Port Asics" = "Cisco/IOS-XE/port_asics.md" },
+    { "Smart Install" = "Cisco/IOS-XE/smart_install.md" },
+    { "Tacacs" = "Cisco/IOS-XE/TACACS.md" },
+    { "Uid Led" = "Cisco/IOS-XE/UID_LED.md" },
+  ] }},
+    { "NX" = [
+    { "Overview" = "Cisco/NX/README.md" },
+  ] }},
+  ] }},
+]
