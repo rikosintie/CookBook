@@ -2,4 +2,4 @@
 <a href="https://twitter.com/rikosintie"><img alt="Twitter Follow" src="https://img.shields.io/twitter/follow/rikosintie?style=social"></a>
 
 
-# Cook Books for Aruba's new AOS-CX series switches
+# Cook Books for Aruba/HPE Procurve series switches
