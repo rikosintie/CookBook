@@ -1,0 +1,153 @@
+[project]
+site_name = "Cookbook"
+site_author = "Michael Hubbard (@rikosintie)"
+site_description = "Network Cookbook project."
+site_url = "https://rikosintie.github.io/cookbook/"
+repo_url = "https://github.com/rikosintie/CookBook"
+repo_name = "rikosintie/CookBook"
+copyright = "&copy; 2026 <a href=\"https://github.com/rikosintie\" target=\"_blank\" rel=\"noopener\">Michael Hubbard</a>"
+
+extra_css = [
+  "https://cdn.jsdelivr.net/npm/asciinema-player@3.8.0/dist/bundle/asciinema-player.css",
+]
+
+extra_javascript = [
+  "https://cdn.jsdelivr.net/npm/asciinema-player@3.8.0/dist/bundle/asciinema-player.min.js",
+]
+
+nav = [
+  { "Home" = "README.md" },
+  { "Aruba" = [
+    { "HPE" = [
+      { "Overview" = "Aruba/HPE/README.md" },
+    ] },
+    { "CX" = [
+      { "Overview" = "Aruba/CX/README.md" },
+    ] },
+  ] },
+  { "Cisco" = [
+    { "IOS" = [
+      { "Overview" = "Cisco/IOS/README.md" },
+    ] },
+    { "IOS-XE" = [
+      { "Overview" = "Cisco/IOS-XE/README.md" },
+    ] },
+    { "NX" = [
+      { "Overview" = "Cisco/NX/README.md" },
+    ] },
+  ] },
+]
+
+[project.theme]
+name = "material"
+logo = "img/favicon-16x16.png"
+language = "en"
+favicon = "img/favicon-alien-32x32.png"
+features = [
+  "content.tabs.link",
+  "content.code.copy",
+  "content.code.annotate",
+  "header.autohide",
+  "navigation.tabs",
+  "navigation.tabs.sticky",
+  "navigation.sections",
+  "navigation.expand",
+  "navigation.footer",
+  "navigation.instant",
+  "navigation.instant.progress",
+  "navigation.path",
+  "navigation.top",
+  "search.suggest",
+  "search.highlight",
+  "search.share",
+  "toc.integrate",
+]
+
+[project.theme.font]
+text = "Roboto"
+code = "Red Hat Mono"
+
+[[project.theme.palette]]
+scheme = "default"
+primary = "teal"
+accent = "purple"
+
+[project.theme.palette.toggle]
+icon = "material/toggle-switch-off-outline"
+name = "Switch to dark mode"
+
+[[project.theme.palette]]
+scheme = "slate"
+primary = "teal"
+accent = "lime"
+
+[project.theme.palette.toggle]
+icon = "material/toggle-switch"
+name = "Switch to light mode"
+
+[project.theme.icon]
+repo = "fontawesome/brands/github"
+
+[project.theme.icon.admonition]
+info = "octicons/info-16"
+note = "octicons/tag-16"
+tip = "octicons/squirrel-16"
+warning = "octicons/alert-16"
+success = "octicons/check-16"
+question = "octicons/question-16"
+failure = "octicons/x-circle-16"
+danger = "octicons/zap-16"
+bug = "octicons/bug-16"
+example = "octicons/beaker-16"
+quote = "octicons/quote-16"
+
+[project.plugins.social]
+[project.plugins.search]
+[project.plugins.glightbox]
+
+[[project.extra.social]]
+icon = "fontawesome/brands/github-alt"
+link = "https://github.com/rikosintie"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/twitter"
+link = "https://twitter.com/rikosintie"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/linkedin"
+link = "https://www.linkedin.com/in/mwhubbard/"
+
+[project.markdown_extensions.attr_list]
+[project.markdown_extensions.md_in_html]
+[project.markdown_extensions."pymdownx.blocks.caption"]
+[project.markdown_extensions."pymdownx.keys"]
+
+[project.markdown_extensions."pymdownx.emoji"]
+emoji_index = "material.extensions.emoji.twemoji"
+emoji_generator = "material.extensions.emoji.to_svg"
+
+[project.markdown_extensions."pymdownx.highlight"]
+anchor_linenums = true
+line_spans = "__span"
+pygments_lang_class = true
+
+[project.markdown_extensions."pymdownx.inlinehilite"]
+[project.markdown_extensions."pymdownx.snippets"]
+
+[project.markdown_extensions."pymdownx.superfences"]
+custom_fences = [
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+]
+
+[project.markdown_extensions."pymdownx.tabbed"]
+alternate_style = true
+
+[project.markdown_extensions.admonition]
+[project.markdown_extensions."pymdownx.details"]
+
+[project.markdown_extensions."pymdownx.arithmatex"]
+generic = true
+
+[project.markdown_extensions.footnotes]
+[project.markdown_extensions.tables]
+[project.markdown_extensions."pymdownx.mark"]
