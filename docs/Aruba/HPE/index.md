@@ -2,4 +2,4 @@
 <a href="https://twitter.com/rikosintie"><img alt="Twitter Follow" src="https://img.shields.io/twitter/follow/rikosintie?style=social"></a>
 
 
-# Cook Books for Aruba/HPE Procurve series switches
+# Cook Books for HPE Procurve series switches
