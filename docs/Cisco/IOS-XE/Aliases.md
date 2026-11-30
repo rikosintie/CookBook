@@ -1,4 +1,4 @@
-# Cisco IOS XE Aliases
+# Create custom aliases
 
 You can create custom aliases for commands that you run over and over. It's similar to creating aliases on BASH/ZSH under Mac/Linux except that you can't put a `$1` or `$2` to pass arguments. However, an alias like `alias exec sri show run interface` will display the running config for g1/0/1 if you type:
 

@@ -1,12 +1,15 @@
 # TACACS+ Setup
 
+## Create a new model
+
+```text
 aaa new-model
 !
 !
 aaa group server tacacs+ Customer
- server name Customer
- server name Customer1
- server name Customer2
+ server name tacacs
+ server name tacacs1
+ server name tacacs2
 !
 aaa authentication fail-message ^ Access Denied TACACS+ authentication failure^
 aaa authentication login default group tacacs+ local
@@ -23,23 +26,27 @@ aaa accounting commands 3 default start-stop group tacacs+
 aaa accounting commands 15 default start-stop group tacacs+
 aaa accounting system default start-stop group tacacs+
 !
-!
-!
-!
-!
-!
 aaa session-id common
+```
 
-tacacs server Customer
+### Define the tacacs servers
+
+```text
+
+tacacs server tacacs
  address ipv4 10.56.239.168
  key 7 0037312531682F3930354D4D
-tacacs server Customer1
+tacacs server tacacs1
  address ipv4 10.56.239.169
  key 7 0037312531682F3930354D4D
-tacacs server Customer2
+tacacs server tacacs2
  address ipv4 10.56.239.170
  key 7 0037312531682F3930354D4D
- 
+```
+
+## Configure the lines
+
+```text
  line con 0
  exec-timeout 30 0
  logging synchronous
@@ -60,3 +67,4 @@ line vty 5 15
  transport preferred ssh
  transport input ssh
  transport output telnet ssh
+```
