@@ -81,7 +81,7 @@ Just remember 1 to 2, 1 to 2, 1 to 2 until you have all switches connected!
 At this point, power on switch two and let it completely boot. This switch will become the standby.
 
 
-![](/Aruba/images/2930M-Stack-Topo.png)
+![](../../images/2930M-Stack-Topo.png)
 <p>&nbsp;</p>
 
 ## Preconfiguring stacking </br>
