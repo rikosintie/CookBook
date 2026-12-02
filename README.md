@@ -17,4 +17,4 @@ Click the "Watch" button at the top right to be  notified when new content is ad
 
 
 I got the idea from this blog
-[DevDungeon Cookbook](https://www.devdungeon.com/cookbook)
+[DevDungeon Cookbook](https://github.com/DevDungeon/Cookbook)
