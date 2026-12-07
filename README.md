@@ -6,7 +6,9 @@
 
 # Network Device Cook Books
 
-This is the repository for the files. The `git book` is located at [Network Cookbook](https://rikosintie.github.io/CookBook){: target="_blank" rel="noopener" }
+This is the repository for the files. The `git book` is located at [Network Cookbook](https://rikosintie.github.io/CookBook)
+
+<a href="https://rikosintie.github.io/CookBook" target="_blank" rel="noopener noreferrer">Network Cookbook</a>
 
 ---
 
