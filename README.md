@@ -7,7 +7,7 @@
 # Network Device Cook Books
 
 <p align="center" width="100%">
-    <img width="95%" src="doc/images/word_cloud.png" alt="Network Device Cook Books Word Cloud">
+    <img width="95%" src="docs/images/word_cloud.png" alt="Network Device Cook Books Word Cloud">
 </p>
 
 I plan to have Aruba Provision, Aruba AOS-CX, Cisco IOX-XE and Cisco IOS in the repo.
