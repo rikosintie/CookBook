@@ -10,11 +10,19 @@
     <img width="95%" src="images/word_cloud.png" alt="Network Device Cook Books Word Cloud">
 </p>
 
+A cookbook in the network engineering context is collection of code that demonstrates how to configure a particular feature. The Cookbooks are especially useful when on site and teh customer asks for a feature to be added and you can't remember exactly how to do it.
 
-I plan to have Aruba Provision, Aruba AOS-CX, Cisco IOX-XE and Cisco IOS in the repo.
+For example, the HPE Procurve switches support "Device Profiles" which are basically built in automations for configuring AP ports or phones. I can never remember the commands needed so I created a `cook book` for [device profiles](Aruba/HPE/Device-Profiles.md).
+
+The cook book covers:
+
+- Aruba Provision
+- Aruba AOS-CX
+- Cisco IOX-XE
+- Cisco NX
+- Cisco IOS
 
 Click the "Watch" button at the top right to be  notified when new content is added.
 
-
 I got the idea from this blog
-[DevDungeon Cookbook](https://www.devdungeon.com/cookbook)
+[DevDungeon Cookbook](https://github.com/DevDungeon/Cookbook)
