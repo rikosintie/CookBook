@@ -26,6 +26,11 @@ features = [
   "content.code.copy",
 ]
 
+[project.markdown_extensions]
+"pymdownx.superfences".custom_fences = [
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+]
+
 nav = [
   { "Home" = "index.md" },
   { "Aruba" = ["Aruba/index.md", { "CX" = ["Aruba/CX/index.md", { "2pair PoE" = "Aruba/CX/2Pair-PoE.md" }, { "Alias" = "Aruba/CX/alias.md" }, { "Bash" = "Aruba/CX/Bash.md" }, { "Mgmt Interface" = "Aruba/CX/mgmt-interface.md" }, { "Reverse Shell" = "Aruba/CX/reverse-shell.md" }, { "TACACS" = "Aruba/CX/TACACS.md" }, { "USB Operation" = "Aruba/CX/USB-Operation.md" }, { "Weakciphers" = "Aruba/CX/WeakCiphers.md" }] }, { "CX (2)" = ["Aruba/CX (2)/README.md", { "2pair PoE" = "Aruba/CX (2)/2Pair-PoE.md" }, { "Alias" = "Aruba/CX (2)/alias.md" }, { "Bash" = "Aruba/CX (2)/Bash.md" }, { "Mgmt Interface" = "Aruba/CX (2)/mgmt-interface.md" }, { "TACACS" = "Aruba/CX (2)/TACACS.md" }, { "USB Operation" = "Aruba/CX (2)/USB-Operation.md" }, { "Weakciphers" = "Aruba/CX (2)/WeakCiphers.md" }] }, { "HPE" = ["Aruba/HPE/index.md", { "2930m Stacking" = "Aruba/HPE/2930m-stacking.md" }, { "802.1x Wired" = "Aruba/HPE/802.1x-wired.md" }, { "Alias" = "Aruba/HPE/Alias.md" }, { "AP Profile" = "Aruba/HPE/AP_Profile.md" }, { "ARP Protect" = "Aruba/HPE/ARP-Protect.md" }, { "Backup" = "Aruba/HPE/Backup.md" }, { "Banner MoTD" = "Aruba/HPE/Banner-MoTD.md" }, { "CPU Process" = "Aruba/HPE/CPU-Process.md" }, { "Device Profiles" = "Aruba/HPE/Device-Profiles.md" }, { "DHCP Snooping" = "Aruba/HPE/DHCP-Snooping.md" }, { "DHCP" = "Aruba/HPE/DHCP.md" }, { "Disable IPv6" = "Aruba/HPE/disable-IPv6.md" }, { "Display" = "Aruba/HPE/display.md" }, { "Dynamicsegmentation" = "Aruba/HPE/DynamicSegmentation.md" }, { "HPE TACACS" = "Aruba/HPE/HPE-TACACS.md" }, { "HTTPS" = "Aruba/HPE/HTTPS.md" }, { "NTP" = "Aruba/HPE/ntp.md" }, { "OOBM" = "Aruba/HPE/OOBM.md" }, { "OSPF Auth" = "Aruba/HPE/OSPF-Auth.md" }, { "Password Recovery" = "Aruba/HPE/Password-Recovery.md" }, { "Per Vlan ICMP Unreachable" = "Aruba/HPE/Per-Vlan-ICMP-Unreachable.md" }, { "SSH Keys" = "Aruba/HPE/SSH-Keys.md" }, { "SSH" = "Aruba/HPE/SSH.md" }, { "TFTP IPv4 IPv6" = "Aruba/HPE/TFTP-IPv4-IPv6.md" }, { "Weakciphers" = "Aruba/HPE/WeakCiphers.md" }] }] },
