@@ -5,6 +5,7 @@ site_description = "Network Cookbook project."
 site_url = "https://rikosintie.github.io/cookbook/"
 repo_url = "https://github.com/rikosintie/CookBook"
 repo_name = "rikosintie/CookBook"
+docs_dir = "docs"
 copyright = "&copy; 2026 <a href=\"https://github.com/rikosintie\" target=\"_blank\" rel=\"noopener\">Michael Hubbard</a>"
 
 extra_css = [
@@ -15,19 +16,132 @@ extra_javascript = [
   "https://cdn.jsdelivr.net/npm/asciinema-player@3.8.0/dist/bundle/asciinema-player.min.js",
 ]
 
-[project.theme]
-variant = "classic"
-features = [
-  "navigation.indexes",
-  "navigation.expand",
-  "navigation.top",
-  "search.suggest",
-  "search.highlight",
-  "content.code.copy",
-]
-
+# nav MUST stay above the first [project.xxx] table header,
+# otherwise TOML files it under that table instead of [project].
 nav = [
   { "Home" = "index.md" },
   { "Aruba" = ["Aruba/index.md", { "CX" = ["Aruba/CX/index.md", { "2pair PoE" = "Aruba/CX/2Pair-PoE.md" }, { "Alias" = "Aruba/CX/alias.md" }, { "Bash" = "Aruba/CX/Bash.md" }, { "Mgmt Interface" = "Aruba/CX/mgmt-interface.md" }, { "Reverse Shell" = "Aruba/CX/reverse-shell.md" }, { "TACACS" = "Aruba/CX/TACACS.md" }, { "USB Operation" = "Aruba/CX/USB-Operation.md" }, { "Weakciphers" = "Aruba/CX/WeakCiphers.md" }] }, { "CX (2)" = ["Aruba/CX (2)/README.md", { "2pair PoE" = "Aruba/CX (2)/2Pair-PoE.md" }, { "Alias" = "Aruba/CX (2)/alias.md" }, { "Bash" = "Aruba/CX (2)/Bash.md" }, { "Mgmt Interface" = "Aruba/CX (2)/mgmt-interface.md" }, { "TACACS" = "Aruba/CX (2)/TACACS.md" }, { "USB Operation" = "Aruba/CX (2)/USB-Operation.md" }, { "Weakciphers" = "Aruba/CX (2)/WeakCiphers.md" }] }, { "HPE" = ["Aruba/HPE/index.md", { "2930m Stacking" = "Aruba/HPE/2930m-stacking.md" }, { "802.1x Wired" = "Aruba/HPE/802.1x-wired.md" }, { "Alias" = "Aruba/HPE/Alias.md" }, { "AP Profile" = "Aruba/HPE/AP_Profile.md" }, { "ARP Protect" = "Aruba/HPE/ARP-Protect.md" }, { "Backup" = "Aruba/HPE/Backup.md" }, { "Banner MoTD" = "Aruba/HPE/Banner-MoTD.md" }, { "CPU Process" = "Aruba/HPE/CPU-Process.md" }, { "Device Profiles" = "Aruba/HPE/Device-Profiles.md" }, { "DHCP Snooping" = "Aruba/HPE/DHCP-Snooping.md" }, { "DHCP" = "Aruba/HPE/DHCP.md" }, { "Disable IPv6" = "Aruba/HPE/disable-IPv6.md" }, { "Display" = "Aruba/HPE/display.md" }, { "Dynamicsegmentation" = "Aruba/HPE/DynamicSegmentation.md" }, { "HPE TACACS" = "Aruba/HPE/HPE-TACACS.md" }, { "HTTPS" = "Aruba/HPE/HTTPS.md" }, { "NTP" = "Aruba/HPE/ntp.md" }, { "OOBM" = "Aruba/HPE/OOBM.md" }, { "OSPF Auth" = "Aruba/HPE/OSPF-Auth.md" }, { "Password Recovery" = "Aruba/HPE/Password-Recovery.md" }, { "Per Vlan ICMP Unreachable" = "Aruba/HPE/Per-Vlan-ICMP-Unreachable.md" }, { "SSH Keys" = "Aruba/HPE/SSH-Keys.md" }, { "SSH" = "Aruba/HPE/SSH.md" }, { "TFTP IPv4 IPv6" = "Aruba/HPE/TFTP-IPv4-IPv6.md" }, { "Weakciphers" = "Aruba/HPE/WeakCiphers.md" }] }] },
   { "Cisco" = ["Cisco/index.md", { "IOS" = ["Cisco/IOS/index.md"] }, { "IOS-XE" = ["Cisco/IOS-XE/index.md", { "Aliases" = "Cisco/IOS-XE/Aliases.md" }, { "Archive Configs" = "Cisco/IOS-XE/Archive_configs.md" }, { "Check TCP Ports" = "Cisco/IOS-XE/check_tcp_ports.md" }, { "Check UDP Ports" = "Cisco/IOS-XE/check_udp_ports.md" }, { "Harden SSH" = "Cisco/IOS-XE/harden_ssh.md" }, { "OSPF" = "Cisco/IOS-XE/ospf.md" }, { "OSPF Deployment Security Configuration" = "Cisco/IOS-XE/ospf_deployment_security_configuration.md" }, { "Port ASICs" = "Cisco/IOS-XE/port_asics.md" }, { "Smart Install" = "Cisco/IOS-XE/smart_install.md" }, { "TACACS" = "Cisco/IOS-XE/TACACS.md" }, { "UID LED" = "Cisco/IOS-XE/UID_LED.md" }] }, { "IPv6 Discovery Linux Cli Troubleshooting Session" = "Cisco/ipv6_discovery_linux_cli_troubleshooting_session.md" }, { "NX" = ["Cisco/NX/index.md"] }] },
 ]
+
+# ---------------------------------------------------------------- theme
+[project.theme]
+variant = "classic"
+language = "en"
+# Uncomment once these files exist under docs/img/
+logo = "images/ubuntu_icon1.png"
+favicon = "imgages/favicon.ico"
+features = [
+  "content.tabs.link",
+  "content.code.copy",
+  "content.code.annotate",
+  "header.autohide",
+  "navigation.expand",
+  "navigation.footer",
+  "navigation.indexes",
+  "navigation.instant",
+  "navigation.instant.progress",
+  "navigation.path",
+  "navigation.sections",
+  "navigation.tabs",
+  "navigation.tabs.sticky",
+  "navigation.top",
+  "search.highlight",
+  "search.share",
+  "search.suggest",
+  "toc.integrate",
+]
+
+[project.theme.font]
+text = "Ubuntu"
+code = "Red Hat Mono"
+
+[[project.theme.palette]]
+scheme = "default"
+primary = "teal"
+accent = "purple"
+toggle.icon = "material/toggle-switch-off-outline"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+scheme = "slate"
+primary = "teal"
+accent = "lime"
+toggle.icon = "material/toggle-switch"
+toggle.name = "Switch to light mode"
+
+[project.theme.icon]
+previous = "fontawesome/solid/angle-left"
+next = "fontawesome/solid/angle-right"
+repo = "fontawesome/brands/github"
+
+[project.theme.icon.admonition]
+info = "octicons/info-16"
+note = "octicons/tag-16"
+tip = "octicons/squirrel-16"
+warning = "octicons/alert-16"
+success = "octicons/check-16"
+question = "octicons/question-16"
+failure = "octicons/x-circle-16"
+danger = "octicons/zap-16"
+bug = "octicons/bug-16"
+example = "octicons/beaker-16"
+quote = "octicons/quote-16"
+
+# ---------------------------------------------------------------- footer social links
+[[project.extra.social]]
+icon = "fontawesome/brands/github-alt"
+link = "https://github.com/rikosintie"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/twitter"
+link = "https://twitter.com/rikosintie"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/linkedin"
+link = "https://www.linkedin.com/in/mwhubbard/"
+
+# ---------------------------------------------------------------- markdown extensions
+# Defining ANY extension turns off Zensical's built-in defaults,
+# so the full list is spelled out here.
+[project.markdown_extensions.abbr]
+[project.markdown_extensions.admonition]
+[project.markdown_extensions.attr_list]
+[project.markdown_extensions.def_list]
+[project.markdown_extensions.footnotes]
+[project.markdown_extensions.md_in_html]
+[project.markdown_extensions.tables]
+[project.markdown_extensions.toc]
+permalink = true
+
+[project.markdown_extensions.pymdownx.arithmatex]
+generic = true
+[project.markdown_extensions.pymdownx.betterem]
+smart_enable = "all"
+[project.markdown_extensions.pymdownx.caret]
+[project.markdown_extensions.pymdownx.details]
+[project.markdown_extensions.pymdownx.emoji]
+emoji_index = "zensical.extensions.emoji.twemoji"
+emoji_generator = "zensical.extensions.emoji.to_svg"
+[project.markdown_extensions.pymdownx.highlight]
+use_pygments = true
+anchor_linenums = true
+line_spans = "__span"
+pygments_lang_class = true
+[project.markdown_extensions.pymdownx.inlinehilite]
+[project.markdown_extensions.pymdownx.keys]
+[project.markdown_extensions.pymdownx.mark]
+[project.markdown_extensions.pymdownx.smartsymbols]
+[project.markdown_extensions.pymdownx.snippets]
+[project.markdown_extensions.pymdownx.superfences]
+custom_fences = [
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+]
+[project.markdown_extensions.pymdownx.tabbed]
+alternate_style = true
+[project.markdown_extensions.pymdownx.tasklist]
+custom_checkbox = true
+[project.markdown_extensions.pymdownx.tilde]
+
+# Image zoom (replaces the mkdocs-glightbox plugin; built into Zensical)
+[project.markdown_extensions.zensical.extensions.glightbox]
