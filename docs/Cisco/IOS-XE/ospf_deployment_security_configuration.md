@@ -226,21 +226,21 @@ write memory
 
 ## Verification & Save Checklist
 
-1. **Keychain & Algorithm:**\
+1. **Keychain & Algorithm:**
 
    ```cisco
    show key chain
    ```
 
    *Confirm `OSPF_KEYS` shows `key 1` with `cryptographic-algorithm: md5` on both devices.*
-2. **Interface Authentication:**\
+2. **Interface Authentication:**
 
    ```cisco
    show ip ospf interface | i MD5|Key|Address|No
    ```
 
    *Confirm every Area 0 interface shows `Sending SA: Key 1, Algorithm MD5 - key chain OSPF_KEYS` and only the transit ports send Hellos.*
-3. **Adjacency & Routing Table:**\
+3. **Adjacency & Routing Table:**
 
    ```cisco
    show ip ospf neighbor
@@ -248,19 +248,19 @@ write memory
    ```
 
    *Confirm `FULL` neighbor state between `10.1.1.1` and `10.1.1.2` and expected OSPF prefixes in the routing table.*
-4. Check the `ospf` database\
+4. Check the `ospf` database
 
-     ```cisco
+   ```cisco
      show ip ospf database router self-originate - show db on the device it's run on
      show ip ospf database router 10.1.1.1 - show db on 10.1.1.1
      show ip ospf database router 10.1.1.2 - show db on 10.1.1.2
-     ```
+   ```
 
-5. **Save Running Configuration:**\
+5. **Save Running Configuration:**
 
-     ```cisco
-     write memory
-     ```
+   ```cisco
+    write memory
+   ```
 
 ---
 
