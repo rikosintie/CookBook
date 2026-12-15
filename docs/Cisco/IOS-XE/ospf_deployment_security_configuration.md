@@ -3,6 +3,7 @@
 ## Overview
 
 ```mermaid
+
 flowchart LR
     subgraph Area0["OSPF Area 0 — Keychain: OSPF_KEYS (Key 1, MD5)"]
         direction LR
@@ -25,7 +26,7 @@ flowchart LR
         end
     end
 
-    GI144 <==> | "OSPF Hello / Adjacency<br/>10.100.129.0/30" ==> | GI00
+    GI144 == "OSPF Hello / Adjacency<br/>10.100.129.0/30" ==> GI00
     GI01 --- S101
     GI01 --- S102
     GI01 --- S103
