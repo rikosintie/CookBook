@@ -6,9 +6,9 @@
 
 # Network Device Cook Books
 
-This is the repository for the files. The `git book` is located at [Network Cookbook](https://rikosintie.github.io/CookBook)
+This is the repository for the files.
 
-<a href="https://rikosintie.github.io/CookBook" target="_blank" rel="noopener noreferrer">Network Cookbook</a>
+The `GitHub book` is located at [Network Cookbook](https://rikosintie.github.io/CookBook)
 
 ---
 
@@ -18,6 +18,8 @@ This is the repository for the files. The `git book` is located at [Network Cook
 A cookbook in the network engineering context is collection of code that demonstrates how to configure a particular feature. The Cookbooks are especially useful when on site and teh customer asks for a feature to be added and you can't remember exactly how to do it.
 
 For example, the HPE Procurve switches support "Device Profiles" which are basically built in automations for configuring AP ports or phones. I can never remember the commands needed so I created a `cook book` for [device profiles](Aruba/HPE/Device-Profiles.md).
+
+---
 
 The cook book covers:
 
