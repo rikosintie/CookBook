@@ -32,6 +32,10 @@ flowchart LR
     GI01 --- S103
 ```
 
+---
+
+## Interfaces
+
 Cisco LAB_2901 Remote site
 
 - GigabitEthernet0/0 - `10.100.129.2 255.255.255.255`
@@ -48,7 +52,9 @@ Cisco 3850 Home site
 - voice vlan 20 - `10.1.20.0 255.255.255`
 - guest vlan 30 - `10.1.30.0 255.255.255.0`
 
-## Architecture & Security Overview
+---
+
+## Security Overview
 
 Configure authentication on every OSPF-enabled SVI, including passive interfaces.
 
@@ -68,24 +74,28 @@ Configure authentication on every OSPF-enabled SVI, including passive interfaces
 
 ---
 
-- **Physical & Logical Topology:**
-  - **Transit Link (/30):** Point-to-point routed link (`10.100.129.0/30`) between `LAB_3850` (`GigabitEthernet1/0/44` — `10.100.129.1`) and `LAB_2901` (`GigabitEthernet0/0` — `10.100.129.2`).
-  - **VLAN Subinterfaces:** 802.1Q trunking on `LAB_2901` `GigabitEthernet0/1` (`.101`, `.102`, `.103`) serving downstream VLAN subnets.
-  - **Loopback Interfaces:** Dedicated `/32` loopbacks (`Loopback1` `10.1.1.2/32` on `LAB_2901` and `Loopback0` `10.1.1.1/32` on `LAB_3850`) providing always-up control-plane, management, and OSPF Router ID anchors.
-- **Explicit MD5 Key-Chain Security:**
-  - Uses `key chain OSPF_KEYS` with `key 1` and `cryptographic-algorithm md5` on both `LAB_2901` and `LAB_3850`.
-  - Area-wide MD5 authentication (`area 0 authentication message-digest`) is paired with explicit per-interface `ip ospf authentication key-chain OSPF_KEYS` bindings across every OSPF-participating interface (including loopbacks and passive subinterfaces) so no interface defaults to key ID `0`.
-- **OSPF Process Design:**
-  - `passive-interface default` is enabled on both devices, restricting OSPF Hello packets strictly to the point-to-point transit interfaces (`GigabitEthernet0/0` on `LAB_2901` and `GigabitEthernet1/0/44` on `LAB_3850`).
-  - Explicit `exit` statements terminate every configuration sub-mode.
+## Physical & Logical Topology
 
-**Explicit MD5 Key-Chain Security:**
+- **Transit Link (/30):** Point-to-point routed link (`10.100.129.0/30`) between `LAB_3850` (`GigabitEthernet1/0/44` — `10.100.129.1`) and `LAB_2901` (`GigabitEthernet0/0` — `10.100.129.2`).
+- **VLAN Subinterfaces:** 802.1Q trunking on `LAB_2901` `GigabitEthernet0/1` (`.101`, `.102`, `.103`) serving downstream VLAN subnets.
+- **Loopback Interfaces:** Dedicated `/32` loopbacks (`Loopback1` `10.1.1.2/32` on `LAB_2901` and `Loopback0` `10.1.1.1/32` on `LAB_3850`) providing always-up control-plane, management, and OSPF Router ID anchors.
 
-- Added `cryptographic-algorithm md5` under `key 1` inside `key chain OSPF_KEYS` on both `LAB_2901` and `LAB_3850`.
-- Explicitly bound `ip ospf authentication key-chain OSPF_KEYS` to **every** OSPF-participating interface (including `Loopback1` and passive subinterfaces `Gi0/1.101`–`.103`) so no interface falls back to default key ID `0`.
-- **OSPF Process & Best Practices:**
-- Set `passive-interface default` on both devices and explicitly enabled Hellos only on the transit interfaces (`no passive-interface GigabitEthernet0/0` on `LAB_2901` and `no passive-interface GigabitEthernet1/0/44` on `LAB_3850`).
-  - Added explicit `exit` statements after each configuration block for clean staging in VS Code.
+---
+
+## Explicit MD5 Key-Chain Security
+
+- Uses `key chain OSPF_KEYS` with `key 1` and `cryptographic-algorithm md5` on both `LAB_2901` and `LAB_3850`.
+- Area-wide MD5 authentication (`area 0 authentication message-digest`) is paired with explicit per-interface `ip ospf authentication key-chain OSPF_KEYS` bindings across every OSPF-participating interface.
+- Explicitly bind `ip ospf authentication key-chain OSPF_KEYS` to **every** OSPF-participating interface (including `Loopback1` and passive subinterfaces `Gi0/1.101`–`.103`) so no interface falls back to default key ID `0`.
+
+---
+
+## OSPF Process & Best Practices
+
+- Set `passive-interface default` on both devices and explicitly enabled Hellos only on the transit interfaces
+  - `no passive-interface GigabitEthernet0/0` on `LAB_2901`
+  - `no passive-interface GigabitEthernet1/0/44` on `LAB_3850`).
+- Added explicit `exit` statements after each configuration block for clean staging in a text editor.
 
 ---
 
@@ -201,11 +211,14 @@ end
 
 ## Verification Commands
 
+There are `aliases` listed for each command. Paste them into `config mode` to activate.
+
 ```cisco
-show key chain
-show ip ospf interface brief
-show ip ospf neighbor
-show ip route ospf
+show key chain - alias exec skc show key chain
+show ip ospf interface | i MD5|Key|Address|No - alias exec sospfm show ip ospf interface | i MD5|Key|Address|No
+show ip ospf interface brief - alias exec sospfi show ip ospf interface
+show ip ospf neighbor - alias exec sospfne show ip ospf neighbor
+show ip route ospf - alias exec sospfr show ip route ospf
 write memory
 ```
 
@@ -214,14 +227,16 @@ write memory
 ## Verification & Save Checklist
 
 1. **Keychain & Algorithm:**
+
    ```cisco
    show key chain
    ```
 
    *Confirm `OSPF_KEYS` shows `key 1` with `cryptographic-algorithm: md5` on both devices.*
 2. **Interface Authentication:**
+
    ```cisco
-   show ip ospf interface
+   show ip ospf interface | i MD5|Key|Address|No
    ```
 
    *Confirm every Area 0 interface shows `Sending SA: Key 1, Algorithm MD5 - key chain OSPF_KEYS` and only the transit ports send Hellos.*
@@ -235,17 +250,17 @@ write memory
    *Confirm `FULL` neighbor state between `10.1.1.1` and `10.1.1.2` and expected OSPF prefixes in the routing table.*
 4. Check the `ospf` database
 
-   ```cisco
-   show ip ospf database router self-originate - show db on the device it's run on
-   show ip ospf database router 10.1.1.1 - show db on 10.1.1.1
-   show ip ospf database router 10.1.1.2 - show db on 10.1.1.2
-   ```
+     ```cisco
+     show ip ospf database router self-originate - show db on the device it's run on
+     show ip ospf database router 10.1.1.1 - show db on 10.1.1.1
+     show ip ospf database router 10.1.1.2 - show db on 10.1.1.2
+     ```
 
 5. **Save Running Configuration:**
 
-   ```cisco
-   write memory
-   ```
+     ```cisco
+     write memory
+     ```
 
 ---
 
