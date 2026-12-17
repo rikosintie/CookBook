@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+
 """
 update_nav.py - rebuild the nav in zensical.toml from the docs/ folder.
 
