@@ -219,48 +219,52 @@ show ip ospf interface | i MD5|Key|Address|No - alias exec sospfm show ip ospf i
 show ip ospf interface brief - alias exec sospfi show ip ospf interface
 show ip ospf neighbor - alias exec sospfne show ip ospf neighbor
 show ip route ospf - alias exec sospfr show ip route ospf
+show ip ospf database router - alias exec sospfdb show ip ospf database router
 write memory
 ```
 
 ---
 
-## Verification & Save Checklist
+## Verification Checklist
 
 1. **Keychain & Algorithm:**
 
-   ```cisco
-   show key chain
-   ```
+    ```cisco
+    show key chain
+    ```
 
-   *Confirm `OSPF_KEYS` shows `key 1` with `cryptographic-algorithm: md5` on both devices.*
+    *Confirm `OSPF_KEYS` shows `key 1` with `cryptographic-algorithm: md5` on both devices.*
+
 2. **Interface Authentication:**
 
-   ```cisco
-   show ip ospf interface | i MD5|Key|Address|No
-   ```
+    ```cisco
+    show ip ospf interface | i MD5|Key|Address|No
+    ```
 
-   *Confirm every Area 0 interface shows `Sending SA: Key 1, Algorithm MD5 - key chain OSPF_KEYS` and only the transit ports send Hellos.*
+    *Confirm every Area 0 interface shows `Sending SA: Key 1, Algorithm MD5 - key chain OSPF_KEYS` and only the transit ports send Hellos.*
+
 3. **Adjacency & Routing Table:**
 
-   ```cisco
-   show ip ospf neighbor
-   show ip route ospf
-   ```
+    ```cisco
+    show ip ospf neighbor
+    show ip route ospf
+    ```
 
-   *Confirm `FULL` neighbor state between `10.1.1.1` and `10.1.1.2` and expected OSPF prefixes in the routing table.*
-4. Check the `ospf` database
+    *Confirm `FULL` neighbor state between `10.1.1.1` and `10.1.1.2` and expected OSPF prefixes in the routing table.*
 
-   ```cisco
-     show ip ospf database router self-originate - show db on the device it's run on
-     show ip ospf database router 10.1.1.1 - show db on 10.1.1.1
-     show ip ospf database router 10.1.1.2 - show db on 10.1.1.2
-   ```
+4. **Check the OSPF Database:**
+
+    ```cisco
+    sospfdb self-originate - show db on the device it's run on
+    sospfdb 10.1.1.1 - show db on 10.1.1.1
+    sospfdb 10.1.1.2 - show db on 10.1.1.2
+    ```
 
 5. **Save Running Configuration:**
 
-   ```cisco
+    ```cisco
     write memory
-   ```
+    ```
 
 ---
 
