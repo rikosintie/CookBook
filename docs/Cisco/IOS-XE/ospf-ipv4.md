@@ -22,7 +22,7 @@ flowchart LR
             GI01["Gi0/1 (802.1Q Trunk)"]
             S101["Gi0/1.101<br/>10.100.130.253/24<br/>Passive + Auth"]
             S102["Gi0/1.102<br/>172.16.0.253/24<br/>Passive + Auth"]
-            S103["Gi0/1.103<br/>192.168.100.253/24<br/>Passive + Auth"]
+            S103["Gi0/1.103<br/>192.168.235.253/24<br/>Passive + Auth"]
         end
     end
 
@@ -32,24 +32,26 @@ flowchart LR
     GI01 --- S103
 ```
 
+See [OSPFv3 IPv6](ospf-ipv6.md) for the IPv6 configuration on the same transit link.
+
 ---
 
 ## Interfaces
 
 Cisco LAB_2901 Remote site
 
-- GigabitEthernet0/0 - `10.100.129.2 255.255.255.255`
-- loopback 1 `10.1.1.2 255.255.255.255`
+- GigabitEthernet0/0 - `10.100.129.2 255.255.255.252`
+- loopback 1 - `10.1.1.2 255.255.255.255`
 - Data vlan 101 - `10.100.130.0 255.255.255.0`
 - Voice vlan 102 - `172.16.0.0 255.255.255.0`
 - Guest vlan 103 - `192.168.235.0 255.255.255.0`
 
 Cisco 3850 Home site
 
-- GigabitEthernet1/0/44 - `10.100.129.1 255.255.255.255`
+- GigabitEthernet1/0/44 - `10.100.129.1 255.255.255.252`
 - loopback 0 - `10.1.1.1 255.255.255.255`
 - data vlan 10 - `192.168.10.0 255.255.255.0`
-- voice vlan 20 - `10.1.20.0 255.255.255`
+- voice vlan 20 - `10.1.20.0 255.255.255.0`
 - guest vlan 30 - `10.1.30.0 255.255.255.0`
 
 ---
@@ -70,7 +72,7 @@ Configure authentication on every OSPF-enabled SVI, including passive interfaces
 ---
 
 !!! note
-    Older Cisco IOS, IOS-XE versions will store the key in `type 7` format. This isn't encryption, it's encoding. You should remove it from configurations saved on disk.
+    IOS-XE 16.12 (the last 3850 train) and IOS 15.5 on the 2901 only support type 0 or type 7 for a key chain `key-string`. With `service password-encryption` the key is saved as `type 7`, which is encoding, not encryption, and there is no type 6 option for key chains on these releases. Treat every saved copy of the running config (TFTP/HTTP backups, archive, kron jobs) as containing a decodable key, and rotate the key if a copy leaves the lab.
 
 ---
 
@@ -94,7 +96,7 @@ Configure authentication on every OSPF-enabled SVI, including passive interfaces
 
 - Set `passive-interface default` on both devices and explicitly enabled Hellos only on the transit interfaces
   - `no passive-interface GigabitEthernet0/0` on `LAB_2901`
-  - `no passive-interface GigabitEthernet1/0/44` on `LAB_3850`).
+  - `no passive-interface GigabitEthernet1/0/44` on `LAB_3850`
 - Added explicit `exit` statements after each configuration block for clean staging in a text editor.
 
 ---
@@ -108,6 +110,7 @@ key chain OSPF_KEYS
  key 1
   key-string 0 <secret key>
   cryptographic-algorithm md5
+ exit
 exit
 
 ! Loopback Interface
@@ -118,7 +121,7 @@ exit
 
 ! Interface g0/0 (Routed Transit to LAB_3850 g1/0/44)
 interface GigabitEthernet0/0
- no switchport
+ description < P2P to LAB_3850 Gi1/0/44 >
  ip address 10.100.129.2 255.255.255.252
  ip ospf authentication key-chain OSPF_KEYS
  no shutdown
@@ -169,6 +172,7 @@ key chain OSPF_KEYS
  key 1
   key-string 0 <secret key>
   cryptographic-algorithm md5
+ exit
 exit
 
 interface Loopback0
@@ -177,6 +181,7 @@ interface Loopback0
 exit
 
 interface GigabitEthernet1/0/44
+ description < P2P to LAB_2901 Gi0/0 >
  no switchport
  ip address 10.100.129.1 255.255.255.252
  ip ospf authentication key-chain OSPF_KEYS
@@ -216,7 +221,7 @@ There are `aliases` listed for each command. Paste them into `config mode` to ac
 ```cisco
 show key chain - alias exec skc show key chain
 show ip ospf interface | i MD5|Key|Address|No - alias exec sospfm show ip ospf interface | i MD5|Key|Address|No
-show ip ospf interface brief - alias exec sospfi show ip ospf interface
+show ip ospf interface brief - alias exec sospfi show ip ospf interface brief
 show ip ospf neighbor - alias exec sospfne show ip ospf neighbor
 show ip route ospf - alias exec sospfr show ip route ospf
 show ip ospf database router - alias exec sospfdb show ip ospf database router
@@ -233,7 +238,7 @@ write memory
     show key chain
     ```
 
-    *Confirm `OSPF_KEYS` shows `key 1` with `cryptographic-algorithm: md5` on both devices.*
+    *Confirm `OSPF_KEYS` shows `key 1` with `cryptographic-algorithm: md5`. IOS 15.5 on the 2901 does not display the algorithm in `show key chain`; use `show run | section key chain` there.*
 
 2. **Interface Authentication:**
 
@@ -268,8 +273,17 @@ write memory
 
 ---
 
+## Troubleshooting
+
+!!! warning "show ip ospf commands hang for 20–40 seconds"
+    `ip ospf name-lookup` makes `show ip ospf neighbor` and `show ip ospf database` resolve every router ID through DNS. If the name server is unreachable or has no PTR records, each lookup waits for a timeout. Remove it with `no ip ospf name-lookup`. This was a leftover on the 2901, which came out of storage with a previous customer's config. Run `write erase` on recycled hardware before staging it.
+
+---
+
 Notes:
 
 - Active vs. Passive: Only Gi1/0/44 and Gi0/0 exchange OSPF Hellos (no passive-interface); all other OSPF interfaces stay passive under passive-interface default.
 
 - Explicit Auth: Every listed interface/SVI/subinterface carries ip ospf authentication key-chain OSPF_KEYS alongside area 0 authentication message-digest.
+
+- Possible improvements (not applied): `ip ospf network point-to-point` on both transit interfaces to skip the DR/BDR election, and `default-information originate` on the 3850 to replace the static default route on the 2901.
