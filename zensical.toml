@@ -75,6 +75,7 @@ nav = [
       { "Check UDP Ports" = "Cisco/IOS-XE/check_udp_ports.md" },
       { "Harden SSH" = "Cisco/IOS-XE/harden_ssh.md" },
       { "OSPF IPv4" = "Cisco/IOS-XE/ospf-ipv4.md" },
+      { "OSPF IPv6" = "Cisco/IOS-XE/ospf-ipv6.md" },
       { "Port ASICs" = "Cisco/IOS-XE/port_asics.md" },
       { "Smart Install" = "Cisco/IOS-XE/smart_install.md" },
       { "TACACS" = "Cisco/IOS-XE/TACACS.md" },

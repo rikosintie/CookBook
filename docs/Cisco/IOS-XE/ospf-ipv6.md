@@ -7,7 +7,7 @@
 flowchart LR
     FGT["FortiGate<br/>FD24:42B2:12CE::2<br/>(IPv6 default next hop)"]
 
-    subgraph Area0["OSPFv3 Area 0 — Keychain: OSPFV3_KEYS (Key 1, HMAC-SHA-256)"]
+    subgraph Area0["OSPFv3 Area 0 - Keychain: OSPFV3_KEYS (Key 1, HMAC-SHA-256)"]
         direction LR
 
         subgraph SW3850["LAB_3850 (RID 10.1.1.1)"]
@@ -53,7 +53,7 @@ This runs alongside [OSPF IPv4](ospf-ipv4.md) on the same transit link. OSPFv2 a
 - **`router ospfv3 1` with `address-family ipv6 unicast`.** This is the modern syntax, and both boxes accept it. Router IDs reuse the IPv4 IDs (`10.1.1.1` / `10.1.1.2`).
 - **`passive-interface default`.** Same pattern as OSPFv2: Hellos go out only on the transit interfaces.
 - **`ospfv3 network point-to-point`.** No DR/BDR election on the transit link, and the adjacency comes up faster.
-- **Authentication trailer (RFC 7166) with HMAC-SHA-256.** OSPFv3 has no MD5 message-digest option like OSPFv2, and the trailer only defines HMAC-SHA algorithms. That's why OSPFv3 uses its own key chain (`OSPFV3_KEYS`) instead of the MD5 `OSPF_KEYS`.
+- **Authentication trailer (RFC 7166) with HMAC-SHA-256.** The OSPFv3 trailer only defines HMAC-SHA algorithms. OSPFv2 uses HMAC-SHA-256 too (`OSPF_KEYS`), so MD5 isn't used anywhere in the routing design. The two protocols keep separate key chains so each key can be rotated on its own.
 - **Authentication on every OSPFv3 interface, passive ones included.** Same security baseline as the IPv4 design.
 - **`default-information originate` on the 3850.** The 3850's existing `ipv6 route ::/0 FD24:42B2:12CE::2` is advertised to the 2901, so the 2901 needs no static default.
 - **A global `/128` loopback on the 2901.** With only link-local addresses, the 2901 can learn routes but has no global address to source traffic from. Loopback1 gives it one.
@@ -93,12 +93,12 @@ end
 
 ---
 
-## Core Switch (`LAB_3850`) — OSPFv3 Configuration
-
-`ipv6 unicast-routing` was already enabled on the 3850.
+## Core Switch (`LAB_3850`) - OSPFv3 Configuration
 
 ```cisco
 configure terminal
+ipv6 unicast-routing
+
 ! Keychain
 key chain OSPFV3_KEYS
  key 1
@@ -145,7 +145,7 @@ end
 
 ---
 
-## Edge Router (`LAB_2901`) — OSPFv3 Configuration
+## Edge Router (`LAB_2901`) - OSPFv3 Configuration
 
 ```cisco
 configure terminal
@@ -199,11 +199,13 @@ There are `aliases` listed for each command. Paste them into `config mode` to ac
 
 ```cisco
 show key chain OSPFV3_KEYS - alias exec skc3 show key chain OSPFV3_KEYS
+show ospfv3 interface | i MD5|Key|Address|No - alias exec sospfmv3 show ospfv3 interface | i MD5|Key|Address|No
 show ospfv3 neighbor - alias exec sospf6ne show ospfv3 neighbor
 show ospfv3 interface brief - alias exec sospf6i show ospfv3 interface brief
 show ipv6 route ospf - alias exec sospf6r show ipv6 route ospf
 show ospfv3 database - alias exec sospf6db show ospfv3 database
 show run | section ospfv3 - alias exec sospf6 show run | section ospfv3
+show ipv6 route ospf - alias exec sipv6r show ipv6 route ospf
 write memory
 ```
 
@@ -279,9 +281,32 @@ write memory
 !!! warning "Neighbor stuck in INIT or missing"
     Check that the key ID, key string and algorithm in `OSPFV3_KEYS` match on both devices.
 
+!!! warning "Link-local ping prompts for an interface"
+    A ping to an `FE80::` address asks for `Output Interface:` because the same link-local address can exist on every link. Answer with the complete transit interface name (`GigabitEthernet1/0/44` or `GigabitEthernet0/0`).
+
+!!! warning "show commands hang"
+    If `show ospfv3` or `show ip ospf` output pauses for 20-40 seconds, look for a name-lookup setting left on the box (`show run | i name-lookup`). It resolves every router ID through DNS and waits for each timeout. See the troubleshooting section in [OSPF IPv4](ospf-ipv4.md).
+
+### Isolating an IPv6 internet reachability failure
+
+Use these to tell whether the problem is in OSPFv3 or at the edge:
+
+```cisco
+! LAB_3850 - does the edge handle each source prefix?
+ping ipv6 google.com source Vlan10       ! FD24:42B2:12CE::/64
+ping ipv6 google.com source Loopback0    ! FD24:42B2:12CE:FFFF::/64
+
+! LAB_2901 - where does the path stop?
+traceroute 2607:F8B0:4007:80B::200E
+```
+
+- **Vlan10 succeeds, Loopback0 fails:** the edge handles the VLAN 10 prefix but has no route or NAT66 rule for the loopback prefix.
+- **Both fail:** the edge's IPv6 setup is the problem, not OSPFv3.
+- **The traceroute stops after the 3850** (`1 FD24:42B2:12CE:FFFF::1`, then `2 * * *`): packets reach the edge, and the edge can't return replies to the source prefix.
+
 ---
 
-## Open Item — IPv6 Internet Access from the Loopback Prefix
+## Open Item - IPv6 Internet Access from the Loopback Prefix
 
 **Status:** not resolved yet.
 
