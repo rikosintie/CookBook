@@ -14,19 +14,26 @@ A command-line workflow for auditing, indexing, and searching directories of sca
 
 ### Installation Commands
 
-* **Arch / Manjaro / EndeavourOS:**
+- **Arch / Manjaro / EndeavourOS:**
+
   ```zsh
   sudo pacman -S poppler ocrmypdf tesseract-data-eng pdfgrep
   ```
-* **Debian / Ubuntu / Mint:**
+
+- **Debian / Ubuntu / Mint:**
+
   ```zsh
   sudo apt update && sudo apt install poppler-utils ocrmypdf tesseract-ocr-eng pdfgrep
   ```
-* **Fedora / RHEL:**
+
+- **Fedora / RHEL:**
+
   ```zsh
   sudo dnf install poppler-utils ocrmypdf tesseract-langpack-eng pdfgrep
   ```
-* **macOS (Homebrew):**
+
+- **macOS (Homebrew):**
+
   ```zsh
   brew install poppler ocrmypdf pdfgrep
   ```
@@ -41,8 +48,8 @@ A command-line workflow for auditing, indexing, and searching directories of sca
 pdffonts "document.pdf"
 ```
 
-* **Populated font table:** The file contains searchable text.
-* **Empty font table:** The file is an image-only scan and requires OCR.
+- **Populated font table:** The file contains searchable text.
+- **Empty font table:** The file is an image-only scan and requires OCR.
 
 ### Batch-Audit an Entire Directory (ZSH / Bash)
 
@@ -71,9 +78,9 @@ done
 
 ### Key Flags
 
-* **`--skip-text`:** Copies pages that already contain embedded text without re-running OCR.
-* **`--jobs $(nproc)`:** Distributes OCR processing across all available CPU cores.
-* **`--output-type pdf` (Optional):** Skips PDF/A conversion and Ghostscript image re-encoding if you want faster processing or want to bypass Ghostscript warnings.
+- **`--skip-text`:** Copies pages that already contain embedded text without re-running OCR.
+- **`--jobs $(nproc)`:** Distributes OCR processing across all available CPU cores.
+- **`--output-type pdf` (Optional):** Skips PDF/A conversion and Ghostscript image re-encoding if you want faster processing or want to bypass Ghostscript warnings.
 
 > **Note on Ghostscript 10.6.x Warning:** If `ocrmypdf` outputs `Ghostscript 10.6.x contains JPEG encoding errors that may corrupt images. OCRmyPDF will attempt to mitigate...`, it is an informational warning (`ghostscript.py:80`), not a fatal error. `ocrmypdf` automatically applies its built-in mitigation and continues processing.
 
@@ -87,7 +94,7 @@ done
 pdfgrep [OPTIONS] "PATTERN" ~/ocr_work/*.pdf
 ```
 
-* Always quote `"PATTERN"` and keep `*.pdf` unquoted so the shell expands filenames with spaces, commas, and ampersands (`&`) cleanly.
+- Always quote `"PATTERN"` and keep `*.pdf` unquoted so the shell expands filenames with spaces, commas, and ampersands (`&`) cleanly.
 
 ### Common Flag Combinations
 
@@ -109,23 +116,32 @@ pdfgrep [OPTIONS] "PATTERN" ~/ocr_work/*.pdf
 
 Add `-P` to enable Perl-compatible regular expressions (PCRE) to handle line wraps, variable spacing, and common OCR character substitutions.
 
-* **Match two words across spaces or line breaks (`\s+`):**
+- **Match two words across spaces or line breaks (`\s+`):**
+
   ```zsh
   pdfgrep -inHP --cache "advance\s+directive" ~/ocr_work/*.pdf
   ```
-* **Match multiple alternative terms (`|`):**
+
+- **Match multiple alternative terms (`|`):**
+
   ```zsh
   pdfgrep -inHP --cache "(advance\s+directive|living\s+will|healthcare\s+proxy|power\s+of\s+attorney)" ~/ocr_work/*.pdf
   ```
-* **Account for common OCR character swaps (`1`/`l`/`I` or `0`/`O`):**
+
+- **Account for common OCR character swaps (`1`/`l`/`I` or `0`/`O`):**
+
   ```zsh
   pdfgrep -inHP --cache "w[i1l]{2}l" ~/ocr_work/*.pdf
   ```
-* **Search for dollar amounts:**
+
+- **Search for dollar amounts:**
+
   ```zsh
   pdfgrep -inHP --cache "\$[0-9,]+(\.[0-9]{2})?" ~/ocr_work/*.pdf
   ```
-* **Search for dates (`MM/DD/YYYY` or `YYYY-MM-DD`):**
+
+- **Search for dates (`MM/DD/YYYY` or `YYYY-MM-DD`):**
+
   ```zsh
   pdfgrep -inHP --cache "(\d{1,2}[/-]\d{1,2}[/-]\d{2,4}|\d{4}-\d{2}-\d{2})" ~/ocr_work/*.pdf
   ```
